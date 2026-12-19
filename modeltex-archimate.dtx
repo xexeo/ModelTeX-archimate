@@ -12,6 +12,9 @@
 \documentclass[a4paper,11pt]{ltxdoc}
 \usepackage[T1]{fontenc}
 \usepackage{modeltex-archimate}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
+  {fontsize=\small,breaklines,breakanywhere,numbers=left,firstnumber=last,xleftmargin=2em}
 \begin{document}
   \DocInput{modeltex-archimate.dtx}
 \end{document}
@@ -30,12 +33,12 @@
 % \iffalse
 %<*package>
 % \fi
-%    \begin{macrocode}
+%    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{modeltex-archimate}[2026/12/19 v0.0.1 ArchiMate diagrams with TikZ (work in progress)]
 \RequirePackage{modeltex-base}
 \modeltexDefaultRoute{straight}
-%    \end{macrocode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</package>
 % \fi
