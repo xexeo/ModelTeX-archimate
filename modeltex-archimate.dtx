@@ -1,0 +1,43 @@
+% \iffalse meta-comment
+%
+% modeltex-archimate.dtx -- ArchiMate diagrams with TikZ
+% Copyright (C) 2026 Geraldo Xexéo
+% Distributed under the LaTeX Project Public License (LPPL), version 1.3c or later.
+%
+% WORK IN PROGRESS. Run  latex modeltex-archimate.ins  to generate modeltex-archimate.sty (the .ins is by hand).
+% \fi
+%
+% \iffalse
+%<*driver>
+\documentclass[a4paper,11pt]{ltxdoc}
+\usepackage[T1]{fontenc}
+\usepackage{modeltex-archimate}
+\begin{document}
+  \DocInput{modeltex-archimate.dtx}
+\end{document}
+%</driver>
+% \fi
+%
+% \GetFileInfo{modeltex-archimate.sty}
+% \title{The \textsf{modeltex-archimate} package}
+% \author{Geraldo Xexéo}
+% \maketitle
+% \begin{abstract}\noindent ArchiMate diagrams: the ArchiMate layers and relationships (spelling kept as requested; named ModelTeX-archimate). Work in progress; the planned design has an easy
+% language and a TikZ language, and uses \textsf{modeltex-base} for nodes, links and arrow labels.
+% \end{abstract}
+% \StopEventually{}
+% \section{Implementation}
+% \iffalse
+%<*package>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{modeltex-archimate}[2026/12/19 v0.0.1 ArchiMate diagrams with TikZ (work in progress)]
+\RequirePackage{modeltex-base}
+\modeltexDefaultRoute{straight}
+%    \end{macrocode}
+% \iffalse
+%</package>
+% \fi
+% \Finale
+\endinput
