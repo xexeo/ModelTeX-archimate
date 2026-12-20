@@ -1,6 +1,6 @@
 % \iffalse meta-comment
 %
-% modeltex-archimate.dtx -- ArchiMate 3.2 diagrams with TikZ
+% modeltex-archimate.dtx -- Complete ArchiMate 3.2 diagrams with TikZ
 % Copyright (C) 2026 Geraldo Xexéo
 % Distributed under the LaTeX Project Public License (LPPL), version 1.3c or later.
 %
@@ -11,10 +11,17 @@
 % \iffalse
 %<*driver>
 \documentclass[a4paper,11pt]{ltxdoc}
-\usepackage[T1]{fontenc}
-\ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
-\usepackage{lmodern}
+\ifdefined\directlua
+  \usepackage{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=2.2cm]{geometry}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
 \usepackage{modeltex-archimate}
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
@@ -26,133 +33,322 @@
 % \fi
 %
 % \GetFileInfo{modeltex-archimate.sty}
-% \title{The \textsf{modeltex-archimate} package\\\large version 0.5.0 --- Core, Motivation, Strategy, Physical \& Migration Layers}
+% \title{The \textsf{modeltex-archimate} Package\\\large Version 1.0.0 --- Complete Open Group ArchiMate 3.2 Specification for \LaTeX{} and TikZ}
 % \author{Geraldo Xexéo\\ Programa de Engenharia de Sistemas e Computação, COPPE\\ Universidade Federal do Rio de Janeiro}
-% \date{19 December 2026}
+% \date{20 December 2026}
 % \maketitle
 %
 % \begin{abstract}\noindent
-% \textsf{modeltex-archimate} draws Open Group ArchiMate~3.2 enterprise architecture diagrams
-% in \LaTeX{} and TikZ on top of \textsf{modeltex-base}. Following the ModelTeX two-language
-% philosophy, it provides an \emph{easy language} (\texttt{archimate}, \cs{BusinessActor},
-% \cs{BusinessProcess}, \cs{ApplicationComponent}, \cs{Node}, \cs{ArchiLayer}, \cs{ArchiServing},
-% \cs{ArchiRealize}, \dots) built directly over reusable TikZ styles and top-right normative
-% notation icons. Version~0.1.0 implements the three core layers (Business, Application, and
-% Technology), automatic background layer/group containers, ten ArchiMate relationship arrows,
-% and the most central ArchiMate viewpoint: the \textbf{Layered Viewpoint}.
+% \textsf{modeltex-archimate} typesets Open Group ArchiMate~3.2 enterprise architecture
+% diagrams directly in \LaTeX{} and TikZ on top of \textsf{modeltex-base}. Version~1.0.0
+% provides complete normative coverage of all 60 ArchiMate~3.2 elements across all seven
+% layers (Motivation, Strategy, Business, Application, Technology, Physical, and
+% Implementation \& Migration), composite elements (\emph{Grouping} and \emph{Location}),
+% \texttt{AND}/\texttt{OR} junctions, automatic background layer containers, and all eleven
+% normative relationships (including directional Access and Directed Association variants).
+% Following the ModelTeX two-language design, declarative modeling macros expand directly to
+% reusable TikZ styles and named nodes, working identically under both pdf\LaTeX{} and
+% Lua\LaTeX{}.
 % \end{abstract}
 %
 % \tableofcontents
+% \clearpage
 %
-% \section{Architecture and Two-Language Design}
-% Every package in the ModelTeX family separates two layers:
+% \section{Introduction to ArchiMate 3.2}
+% ArchiMate is an open and independent enterprise architecture modeling language maintained
+% by The Open Group. Organizations use ArchiMate to describe, analyze, and visualize
+% relationships across business domains, software systems, physical infrastructure, strategic
+% direction, stakeholder motivation, and transformation roadmaps within one coherent visual
+% grammar.
+%
+% \subsection{The ArchiMate Full Framework}
+% ArchiMate~3.2 organizes its 60 modeling elements along two orthogonal dimensions:
 % \begin{enumerate}
-%   \item \textbf{Easy language:} declarative modeling macros inside the \texttt{archimate}
-%     environment (\cs{BusinessProcess}, \cs{ApplicationService}, \cs{ArchiServing}, etc.).
-%     All node placement (\texttt{at=\{(x,y)\}}, \texttt{color=}) and link routing/labeling
-%     (\texttt{route=}, \texttt{bend=}, \texttt{label pos=}, \texttt{label at=}, anchor syntax
-%     \texttt{id.north}) are delegated to \textsf{modeltex-base}.
-%   \item \textbf{TikZ language:} every macro expands to standard TikZ styles
-%     (\texttt{archi business process}, \texttt{archi application component},
-%     \texttt{archi technology node}, \texttt{archi serving}, \dots) and named TikZ nodes,
-%     allowing arbitrary raw TikZ commands inside the same diagram.
+%   \item \textbf{Seven Layers (vertical dimension):}
+%     \begin{itemize}
+%       \item \emph{Motivation} (lavender): captures \emph{why} the architecture exists
+%         (stakeholders, drivers, assessments, goals, outcomes, principles, requirements,
+%         constraints, meaning, and value).
+%       \item \emph{Strategy} (coral/peach): captures strategic direction and capability
+%         planning (resources, capabilities, value streams, and courses of action).
+%       \item \emph{Business} (yellow): models external services, business processes,
+%         functions, actors, roles, contracts, and products.
+%       \item \emph{Application} (cyan): models software components, interfaces, services,
+%         automated processes, and data objects.
+%       \item \emph{Technology} (green): models computing nodes, devices, system software,
+%         communication networks, infrastructure services, and deployable artifacts.
+%       \item \emph{Physical} (green, 3D/logistics): extends Technology to physical plants,
+%         equipment, materials, and distribution networks.
+%       \item \emph{Implementation \& Migration} (rose/teal): models transformation programs,
+%         work packages, deliverables, architecture plateaus, and gaps.
+%     \end{itemize}
+%   \item \textbf{Three Aspects (horizontal dimension):}
+%     \begin{itemize}
+%       \item \emph{Active Structure} (sharp rectangular corners): entities capable of
+%         performing behavior (actors, roles, components, nodes, devices, equipment).
+%       \item \emph{Behavior} (rounded corners; capsule shape for external services):
+%         units of activity performed by active structure elements (processes, functions,
+%         interactions, events, services).
+%       \item \emph{Passive Structure} (sharp corners with top bar, wavy bottom, or
+%         dog-eared page): objects on which behavior operates (business objects, contracts,
+%         representations, data objects, artifacts, materials).
+%     \end{itemize}
 % \end{enumerate}
 %
-% \section{Sequential Roadmap to Complete ArchiMate 3.2 Coverage}
-% \label{sec:roadmap}
-% Rather than releasing an unverified monolith, \textsf{modeltex-archimate} follows an
-% incremental plan anchored on the Open Group ArchiMate~3.2 viewpoints:
-%
-% \begin{center}
-% \small
-% \begin{tabular}{@{}lp{3.4cm}p{7.6cm}@{}}
-%   \toprule
-%   \textbf{Version} & \textbf{Milestone} & \textbf{Viewpoints \& Capabilities} \\
-%   \midrule
-%   \textbf{0.1.0} & Core \& Layered (done) & Business, Application, and Technology core elements with corner icons; 3D Technology Node; \cs{ArchiLayer}/\cs{ArchiGroup} via \texttt{fit}; 10 normative relationships; \textbf{Layered} and \textbf{Application Usage} viewpoints. \\
-%   \textbf{0.2.0} & Motivation Layer (done) & Chamfered motivation elements (\emph{Stakeholder}, \emph{Driver}, \emph{Assessment}, \emph{Goal}, \emph{Outcome}, \emph{Principle}, \emph{Requirement}, \emph{Constraint}, \emph{Value}), \cs{ArchiInfluence}, and \textbf{Goal Realization} viewpoint. \\
-%   \textbf{0.3.0} & Strategy Layer (done) & \emph{Resource}, \emph{Capability}, \emph{Value Stream}, \emph{Course of Action}; \textbf{Capability \& Value Stream} viewpoint. \\
-%   \textbf{0.4.0} & Physical Layer (done) & \emph{Equipment}, \emph{Facility}, \emph{Distribution Network}, \emph{Material}; \textbf{Physical Viewpoint}. \\
-%   \textbf{0.5.0} & \textbf{Implementation \& Migration} (current) & \emph{Work Package}, \emph{Deliverable}, \emph{Implementation Event}, \emph{Plateau}, \emph{Gap}, \texttt{AND}/\texttt{OR} junctions; \textbf{Migration Viewpoint}. \\
-%   \textbf{0.6.0} & Business \& Application Views & \emph{Organization}, \emph{Business Process Cooperation}, \emph{Application Cooperation}, \emph{Information Structure}, and \emph{Service Realization} viewpoints. \\
-%   \textbf{0.7.0} & Technology Views \& Junctions & \emph{Technology}, \emph{Technology Usage}, \texttt{AND}/\texttt{OR} junctions, and nested composite helpers. \\
-%   \textbf{0.8.0} & Model Exchange & Importer from Open Group ArchiMate Model Exchange XML format. \\
-%   \textbf{0.9.0} & Test Matrix \& Freeze & Automated pdfLaTeX/LuaLaTeX regression matrix and API freeze. \\
-%   \textbf{1.0.0} & Stable Release & Complete normative coverage of ArchiMate~3.2 viewpoints. \\
-%   \bottomrule
-% \end{tabular}
-% \end{center}
-%
-% \section{User Reference (v0.5.0)}
-%
-% \subsection{Environment}
-% \DescribeEnv{archimate}\texttt{\textbackslash begin\{archimate\}[tikz options] \dots \textbackslash end\{archimate\}}
-% wraps \texttt{modeltexpicture} from \textsf{modeltex-base} and sets straight routing as default
-% (standard in ArchiMate diagrams).
-%
-% \subsection{Core Layer Elements}
-% All element commands share the signature \texttt{\textbackslash Element[keys]\{id\}\{label\}}
-% powered by \cs{modeltexMake} (\texttt{at=\{(x,y)\}}, \texttt{color=}, and any TikZ node key):
+% \subsection{Visual Reading Rules}
+% ArchiMate achieves visual clarity by encoding three independent signals on every node:
 % \begin{itemize}
-%   \item \textbf{Business Layer (yellow):} \cs{BusinessActor}, \cs{BusinessRole},
-%     \cs{BusinessProcess}, \cs{BusinessFunction}, \cs{BusinessService}, \cs{BusinessObject}.
-%   \item \textbf{Application Layer (cyan):} \cs{ApplicationComponent}, \cs{ApplicationService},
-%     \cs{ApplicationInterface}, \cs{DataObject}.
-%   \item \textbf{Technology Layer (green):} \cs{TechnologyNode} (alias \cs{ArchiNode}),
-%     \cs{Device}, \cs{SystemSoftware}, \cs{TechnologyService}, \cs{Artifact}.
-%   \item \textbf{Motivation Layer (lavender, chamfered corners):} \cs{Stakeholder}, \cs{Driver},
-%     \cs{Assessment}, \cs{Goal}, \cs{Outcome}, \cs{Principle}, \cs{Requirement}, \cs{Constraint},
-%     \cs{Value}.
-%   \item \textbf{Strategy Layer (coral/peach):} \cs{Resource}, \cs{Capability},
-%     \cs{ValueStream}, \cs{CourseOfAction}.
-%   \item \textbf{Physical Layer (green, 3D \& logistics):} \cs{Equipment}, \cs{Facility},
-%     \cs{DistributionNetwork}, \cs{Material}.
-%   \item \textbf{Implementation \& Migration Layer (rose/teal):} \cs{WorkPackage},
-%     \cs{Deliverable}, \cs{ImplementationEvent}, \cs{Plateau}, \cs{Gap}, plus
-%     junctions \cs{ArchiAnd} and \cs{ArchiOr}.
+%   \item \textbf{Color encodes layer:} pastel yellow = Business, cyan = Application,
+%     green = Technology/Physical, lavender = Motivation, coral = Strategy, rose/teal =
+%     Implementation \& Migration.
+%   \item \textbf{Corner geometry encodes aspect:} sharp corners indicate structure,
+%     rounded corners indicate internal behavior, capsule shapes indicate external services,
+%     chamfered corners indicate motivation elements, and 3D bevels highlight computing nodes,
+%     devices, facilities, equipment, and architecture plateaus.
+%   \item \textbf{Top-right icons disambiguate exact type:} every element carries its
+%     normative Open Group icon inside the top-right corner, ensuring diagrams remain
+%     unambiguous even when printed in grayscale.
 % \end{itemize}
 %
-% \subsection{Containers: Layers and Groupings}
-% \DescribeMacro{\ArchiLayer}\cs{ArchiLayer}\oarg{keys}\marg{id}\marg{title}\marg{node-list}
-% draws a dashed layer band behind all comma-separated TikZ nodes in \marg{node-list}
-% (keys: \texttt{layer=business\textbar{}application\textbar{}technology\textbar{}neutral},
-% \texttt{pad=}, \texttt{top pad=}).
-% \DescribeMacro{\ArchiGroup}\cs{ArchiGroup}\oarg{keys}\marg{id}\marg{title}\marg{node-list}
-% draws a grouping or composite container behind \marg{node-list} with a labeled top bar.
+% \section{Architecture and Quick Start}
+% \subsection{Two-Language ModelTeX Design}
+% Every package in the ModelTeX family exposes two synchronized layers:
+% \begin{enumerate}
+%   \item \textbf{Easy language:} declarative macros inside the \texttt{archimate}
+%     environment (\cs{BusinessProcess}, \cs{ApplicationComponent}, \cs{ArchiServing},
+%     \cs{ArchiLayer}, \dots). Placement (\texttt{at=\{(x,y)\}}, \texttt{color=}) and link
+%     routing (\texttt{route=}, \texttt{bend=}, \texttt{label pos=}, \texttt{label at=},
+%     anchor syntax \texttt{id.north}) come directly from \textsf{modeltex-base}.
+%   \item \textbf{TikZ language:} every macro expands to named TikZ nodes and reusable styles
+%     (\texttt{archi business process}, \texttt{archi serving}, \dots), permitting arbitrary
+%     TikZ overlays, annotations, or custom styling in the same diagram.
+% \end{enumerate}
 %
-% \subsection{Relationships}
-% All relationship macros share \texttt{\textbackslash ArchiRel[keys]\{from\}\{to\}\{label\}}
-% (delegating routing, anchors, and label placement to \cs{modeltexLink}):
-% \cs{ArchiServing} (solid open V), \cs{ArchiRealize} (dashed hollow triangle),
-% \cs{ArchiAssign} (filled circle to solid arrow), \cs{ArchiTrigger} (solid filled arrow),
-% \cs{ArchiFlow} (dashed filled arrow), \cs{ArchiAccess} (dotted open arrow),
-% \cs{ArchiCompose} (filled diamond), \cs{ArchiAggregate} (hollow diamond),
-% \cs{ArchiSpecialize} (solid hollow triangle), \cs{ArchiInfluence} (dashed open V, optional \texttt{+/-}), and \cs{ArchiAssoc} (plain solid line).
+% \subsection{Installation and Minimal Example}
+% Generate \texttt{modeltex-archimate.sty} from the literate source with
+% \texttt{latex modeltex-archimate.ins}, place it alongside \texttt{modeltex-base.sty}, and
+% load \texttt{\textbackslash usepackage\{modeltex-archimate\}}.
 %
-% \section{Rendered Example: Layered Viewpoint}
-% The diagram below is typeset directly inside this manual using \cs{diagramfit}:
+% \begin{Verbatim}[fontsize=\small,frame=single]
+% \documentclass[tikz,border=6pt]{standalone}
+% \usepackage{modeltex-archimate}
+% \begin{document}
+% \begin{archimate}
+%   \BusinessProcess[at={(0,2.2)}]{proc}{Handle Claim}
+%   \ApplicationService[at={(0,0)}]{svc}{Claim Admin Service}
+%   \ArchiServing[label pos=e]{svc}{proc}{serves}
+% \end{archimate}
+% \end{document}
+% \end{Verbatim}
+%
+% \section{Complete ArchiMate 3.2 Element Reference}
+% All 60 elements share the uniform signature \texttt{\textbackslash Element[keys]\{id\}\{label\}}
+% delegated to \cs{modeltexMake}. The subsections below catalog every macro by layer and render
+% the live visual shape produced by \textsf{modeltex-archimate}.
+%
+% \subsection{Business Layer (13 Elements)}
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \BusinessActor[at={(0,4.2)}]{ba}{Business Actor}
+%   \BusinessRole[at={(3.7,4.2)}]{br}{Business Role}
+%   \BusinessCollaboration[at={(7.4,4.2)}]{bc}{Business\\Collaboration}
+%   \BusinessInterface[at={(11.1,4.2)}]{bi}{Business\\Interface}
+%   \BusinessProcess[at={(0,2.4)}]{bp}{Business Process}
+%   \BusinessFunction[at={(3.7,2.4)}]{bf}{Business Function}
+%   \BusinessInteraction[at={(7.4,2.4)}]{bx}{Business\\Interaction}
+%   \BusinessEvent[at={(11.1,2.4)}]{be}{Business Event}
+%   \BusinessService[at={(0,0.6)}]{bs}{Business Service}
+%   \BusinessObject[at={(3.7,0.6)}]{bo}{Business Object}
+%   \Contract[at={(7.4,0.6)}]{ct}{Contract}
+%   \Representation[at={(11.1,0.6)}]{rp}{Representation}
+%   \Product[at={(5.55,-1.2)}]{pr}{Product}
+% \end{archimate}}
+% \end{center}
+%
+% \noindent\textbf{Macros:} \cs{BusinessActor}, \cs{BusinessRole}, \cs{BusinessCollaboration},
+% \cs{BusinessInterface}, \cs{BusinessProcess}, \cs{BusinessFunction},
+% \cs{BusinessInteraction}, \cs{BusinessEvent}, \cs{BusinessService}, \cs{BusinessObject},
+% \cs{Contract}, \cs{Representation}, \cs{Product}.
+%
+% \subsection{Application Layer (9 Elements)}
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \ApplicationComponent[at={(0,2.4)}]{ac}{Application\\Component}
+%   \ApplicationCollaboration[at={(3.7,2.4)}]{al}{Application\\Collaboration}
+%   \ApplicationInterface[at={(7.4,2.4)}]{ai}{Application\\Interface}
+%   \ApplicationFunction[at={(11.1,2.4)}]{af}{Application\\Function}
+%   \ApplicationInteraction[at={(0,0.6)}]{ax}{Application\\Interaction}
+%   \ApplicationProcess[at={(3.7,0.6)}]{ap}{Application\\Process}
+%   \ApplicationEvent[at={(7.4,0.6)}]{ae}{Application Event}
+%   \ApplicationService[at={(11.1,0.6)}]{as}{Application\\Service}
+%   \DataObject[at={(5.55,-1.2)}]{do}{Data Object}
+% \end{archimate}}
+% \end{center}
+%
+% \noindent\textbf{Macros:} \cs{ApplicationComponent}, \cs{ApplicationCollaboration},
+% \cs{ApplicationInterface}, \cs{ApplicationFunction}, \cs{ApplicationInteraction},
+% \cs{ApplicationProcess}, \cs{ApplicationEvent}, \cs{ApplicationService}, \cs{DataObject}.
+%
+% \subsection{Technology Layer (13 Elements)}
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \TechnologyNode[at={(0,4.2)}]{tn}{Technology Node}
+%   \Device[at={(3.8,4.2)}]{dv}{Device}
+%   \SystemSoftware[at={(7.6,4.2)}]{ss}{System Software}
+%   \TechnologyCollaboration[at={(11.4,4.2)}]{tc}{Technology\\Collaboration}
+%   \TechnologyInterface[at={(0,2.3)}]{ti}{Technology\\Interface}
+%   \Path[at={(3.8,2.3)}]{pt}{Path}
+%   \CommunicationNetwork[at={(7.6,2.3)}]{cn}{Communication\\Network}
+%   \TechnologyFunction[at={(11.4,2.3)}]{tf}{Technology\\Function}
+%   \TechnologyProcess[at={(0,0.5)}]{tp}{Technology\\Process}
+%   \TechnologyInteraction[at={(3.8,0.5)}]{tx}{Technology\\Interaction}
+%   \TechnologyEvent[at={(7.6,0.5)}]{te}{Technology Event}
+%   \TechnologyService[at={(11.4,0.5)}]{ts}{Technology\\Service}
+%   \Artifact[at={(5.7,-1.3)}]{ar}{Artifact}
+% \end{archimate}}
+% \end{center}
+%
+% \noindent\textbf{Macros:} \cs{TechnologyNode} (alias \cs{ArchiNode}), \cs{Device},
+% \cs{SystemSoftware}, \cs{TechnologyCollaboration}, \cs{TechnologyInterface}, \cs{Path},
+% \cs{CommunicationNetwork}, \cs{TechnologyFunction}, \cs{TechnologyProcess},
+% \cs{TechnologyInteraction}, \cs{TechnologyEvent}, \cs{TechnologyService}, \cs{Artifact}.
+%
+% \subsection{Motivation Layer (10 Elements)}
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \Stakeholder[at={(0,2.5)}]{sh}{Stakeholder}
+%   \Driver[at={(3.7,2.5)}]{dr}{Driver}
+%   \Assessment[at={(7.4,2.5)}]{am}{Assessment}
+%   \Goal[at={(11.1,2.5)}]{gl}{Goal}
+%   \Outcome[at={(14.8,2.5)}]{oc}{Outcome}
+%   \Principle[at={(0,0.6)}]{pc}{Principle}
+%   \Requirement[at={(3.7,0.6)}]{rq}{Requirement}
+%   \Constraint[at={(7.4,0.6)}]{cs}{Constraint}
+%   \Meaning[at={(11.1,0.6)}]{mn}{Meaning}
+%   \ArchiValue[at={(14.8,0.6)}]{vl}{Value}
+% \end{archimate}}
+% \end{center}
+%
+% \noindent\textbf{Macros:} \cs{Stakeholder}, \cs{Driver}, \cs{Assessment}, \cs{Goal},
+% \cs{Outcome}, \cs{Principle}, \cs{Requirement}, \cs{Constraint}, \cs{Meaning},
+% \cs{ArchiValue}.
+%
+% \subsection{Strategy (4), Physical (4), Implementation \& Migration (5), and Composite (2)}
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \Resource[at={(0,4.5)}]{rs}{Resource}
+%   \Capability[at={(3.7,4.5)}]{cp}{Capability}
+%   \ValueStream[at={(7.4,4.5)}]{vs}{Value Stream}
+%   \CourseOfAction[at={(11.1,4.5)}]{ca}{Course of Action}
+%   \Equipment[at={(0,2.6)}]{eq}{Equipment}
+%   \Facility[at={(3.7,2.6)}]{fc}{Facility}
+%   \DistributionNetwork[at={(7.4,2.6)}]{dn}{Distribution\\Network}
+%   \Material[at={(11.1,2.6)}]{mt}{Material}
+%   \WorkPackage[at={(0,0.6)}]{wp}{Work Package}
+%   \Deliverable[at={(3.7,0.6)}]{dl}{Deliverable}
+%   \ImplementationEvent[at={(7.4,0.6)}]{ie}{Implementation\\Event}
+%   \Plateau[at={(11.1,0.6)}]{pl}{Plateau}
+%   \Gap[at={(3.7,-1.3)}]{gp}{Gap}
+%   \Location[at={(7.4,-1.3)}]{lc}{Location}
+% \end{archimate}}
+% \end{center}
+%
+% \noindent\textbf{Macros:} \cs{Resource}, \cs{Capability}, \cs{ValueStream},
+% \cs{CourseOfAction}; \cs{Equipment}, \cs{Facility}, \cs{DistributionNetwork},
+% \cs{Material}; \cs{WorkPackage}, \cs{Deliverable}, \cs{ImplementationEvent},
+% \cs{Plateau}, \cs{Gap}; \cs{Location}, \cs{ArchiGroup} (alias \cs{Grouping}),
+% \cs{ArchiLayer}, \cs{ArchiAnd}, and \cs{ArchiOr}.
+%
+% \section{Relationships, Junctions, and Containers}
+% \subsection{All 11 Normative Relationships (plus Directional Variants)}
+% Every relationship macro shares \texttt{\textbackslash ArchiRel[keys]\{from\}\{to\}\{label\}}
+% and delegates routing, anchors, bends, and label placement to \cs{modeltexLink}.
 %
 % \begin{center}
 % \diagramfit{%
 % \begin{archimate}
-%   % Business Layer
+%   \coordinate (l1) at (0,0);   \coordinate (r1) at (3.2,0);
+%   \coordinate (l2) at (0,-0.85); \coordinate (r2) at (3.2,-0.85);
+%   \coordinate (l3) at (0,-1.70); \coordinate (r3) at (3.2,-1.70);
+%   \coordinate (l4) at (0,-2.55); \coordinate (r4) at (3.2,-2.55);
+%   \coordinate (l5) at (0,-3.40); \coordinate (r5) at (3.2,-3.40);
+%   \coordinate (l6) at (0,-4.25); \coordinate (r6) at (3.2,-4.25);
+%   \coordinate (l7) at (0,-5.10); \coordinate (r7) at (3.2,-5.10);
+%   \coordinate (l8) at (0,-5.95); \coordinate (r8) at (3.2,-5.95);
+%   \ArchiCompose[label pos=n]{l1}{r1}{Composition (\texttt{\textbackslash ArchiCompose})}
+%   \ArchiAggregate[label pos=n]{l2}{r2}{Aggregation (\texttt{\textbackslash ArchiAggregate})}
+%   \ArchiAssign[label pos=n]{l3}{r3}{Assignment (\texttt{\textbackslash ArchiAssign})}
+%   \ArchiRealize[label pos=n]{l4}{r4}{Realization (\texttt{\textbackslash ArchiRealize})}
+%   \ArchiServing[label pos=n]{l5}{r5}{Serving (\texttt{\textbackslash ArchiServing})}
+%   \ArchiAccess[label pos=n]{l6}{r6}{Access write (\texttt{\textbackslash ArchiAccess})}
+%   \ArchiAccessRead[label pos=n]{l7}{r7}{Access read (\texttt{\textbackslash ArchiAccessRead})}
+%   \ArchiAccessReadWrite[label pos=n]{l8}{r8}{Access R/W (\texttt{\textbackslash ArchiAccessReadWrite})}
+%   \coordinate (a1) at (6.0,0);   \coordinate (b1) at (9.2,0);
+%   \coordinate (a2) at (6.0,-0.85); \coordinate (b2) at (9.2,-0.85);
+%   \coordinate (a3) at (6.0,-1.70); \coordinate (b3) at (9.2,-1.70);
+%   \coordinate (a4) at (6.0,-2.55); \coordinate (b4) at (9.2,-2.55);
+%   \coordinate (a5) at (6.0,-3.40); \coordinate (b5) at (9.2,-3.40);
+%   \coordinate (a6) at (6.0,-4.25); \coordinate (b6) at (9.2,-4.25);
+%   \coordinate (a7) at (6.0,-5.10); \coordinate (b7) at (9.2,-5.10);
+%   \ArchiAccessNone[label pos=n]{a1}{b1}{Access unspecified (\texttt{\textbackslash ArchiAccessNone})}
+%   \ArchiInfluence[label pos=n]{a2}{b2}{Influence (\texttt{\textbackslash ArchiInfluence})}
+%   \ArchiTrigger[label pos=n]{a3}{b3}{Triggering (\texttt{\textbackslash ArchiTrigger})}
+%   \ArchiFlow[label pos=n]{a4}{b4}{Flow (\texttt{\textbackslash ArchiFlow})}
+%   \ArchiSpecialize[label pos=n]{a5}{b5}{Specialization (\texttt{\textbackslash ArchiSpecialize})}
+%   \ArchiAssoc[label pos=n]{a6}{b6}{Association (\texttt{\textbackslash ArchiAssoc})}
+%   \ArchiAssocDirected[label pos=n]{a7}{b7}{Directed Assoc (\texttt{\textbackslash ArchiAssocDirected})}
+%   \ArchiAnd[at={(6.8,-5.95)}]{jand}
+%   \node[anchor=west,font=\scriptsize] at ([xshift=4pt]jand.east) {AND Junction (\texttt{\textbackslash ArchiAnd})};
+%   \ArchiOr[at={(10.6,-5.95)}]{jor}
+%   \node[anchor=west,font=\scriptsize] at ([xshift=4pt]jor.east) {OR Junction (\texttt{\textbackslash ArchiOr})};
+% \end{archimate}}
+% \end{center}
+%
+% \subsection{Automatic Containers: \cs{ArchiLayer} and \cs{ArchiGroup}}
+% \DescribeMacro{\ArchiLayer}\cs{ArchiLayer}\oarg{keys}\marg{id}\marg{title}\marg{node-list}
+% draws a dashed layer band behind all comma-separated TikZ nodes in \marg{node-list}
+% using TikZ \texttt{fit} on the \texttt{background} layer. Supported \texttt{layer=}
+% presets are \texttt{business}, \texttt{application}, \texttt{technology}, \texttt{physical},
+% \texttt{motivation}, \texttt{strategy}, \texttt{implementation}, \texttt{migration}, and
+% \texttt{neutral}. Additional keys: \texttt{pad=}, \texttt{top pad=}, \texttt{fill=},
+% \texttt{draw=}.
+%
+% \DescribeMacro{\ArchiGroup}\cs{ArchiGroup}\oarg{keys}\marg{id}\marg{title}\marg{node-list}
+% (alias \cs{Grouping}) draws a solid composite/grouping container behind \marg{node-list}.
+% When nesting a group inside a layer band, call \cs{ArchiLayer} \emph{before}
+% \cs{ArchiGroup} so the inner group renders above the outer band fill.
+%
+% \section{Viewpoints Gallery (Rendered Examples)}
+% ArchiMate organizes diagrams into \emph{viewpoints} tailored to specific stakeholder
+% concerns. The gallery below introduces nine core viewpoints and renders each one live
+% with \cs{diagramfit}. Full standalone \texttt{.tex} files live in \texttt{examples/}.
+%
+% \subsection{Layered Viewpoint}
+% \textbf{Purpose:} Presents a birds-eye overview of an enterprise in a single diagram,
+% tracing how infrastructure supports applications and how applications serve business
+% processes and external customers.
+%
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
 %   \BusinessActor[at={(0,6.2)}]{cust}{Customer}
 %   \BusinessService[at={(4.4,6.2)}]{bserv}{Claim Registration\\Service}
 %   \BusinessProcess[at={(4.4,4.2)}]{bproc}{Handle Claim}
 %   \BusinessRole[at={(8.8,4.2)}]{brole}{Claims Handler}
-%   % Application Layer
 %   \ApplicationService[at={(2.2,1.8)}]{aserv1}{CRM Service}
 %   \ApplicationService[at={(6.6,1.8)}]{aserv2}{Claim Admin\\Service}
 %   \ApplicationComponent[at={(2.2,0)}]{acomp1}{CRM System}
 %   \ApplicationComponent[at={(6.6,0)}]{acomp2}{Policy Admin\\System}
-%   % Technology Layer
 %   \TechnologyService[at={(4.4,-2.4)}]{tserv}{Database Hosting\\Service}
 %   \TechnologyNode[at={(4.4,-4.3)}]{tnode}{Enterprise\\App Server}
-%   % Layer containers (drawn automatically on background layer)
 %   \ArchiLayer[layer=business]{layB}{Business Layer}{cust,bserv,bproc,brole}
 %   \ArchiLayer[layer=application]{layA}{Application Layer}{aserv1,aserv2,acomp1,acomp2}
 %   \ArchiLayer[layer=technology]{layT}{Technology Layer}{tserv,tnode}
-%   % Relationships
 %   \ArchiServing[label pos=n]{bserv}{cust}{serving}
 %   \ArchiRealize[label pos=e]{bproc}{bserv}{realizes}
 %   \ArchiAssign[label pos=n]{brole}{bproc}{}
@@ -166,7 +362,139 @@
 % \end{archimate}}
 % \end{center}
 %
+% \subsection{Business Process Cooperation \& Product Viewpoint}
+% \textbf{Purpose:} Shows how business collaborations, events, interfaces, contracts,
+% representations, and physical locations combine to deliver an integrated product to
+% customers.
+%
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \Product[at={(0,4.4)}]{prod}{Home Insurance\\Package}
+%   \Contract[at={(4.4,4.4)}]{cont}{Policy\\Contract}
+%   \Representation[at={(8.8,4.4)}]{rep}{Signed PDF\\Certificate}
+%   \BusinessEvent[at={(0,2.2)}]{ev}{Claim\\Received}
+%   \BusinessInteraction[at={(4.4,2.2)}]{inter}{Joint Risk\\Assessment}
+%   \BusinessInterface[at={(8.8,2.2)}]{bif}{Online\\Portal}
+%   \BusinessCollaboration[at={(4.4,0.1)}]{col}{Underwriting\\Team}
+%   \Location[at={(8.8,0.1)}]{loc}{Rio de Janeiro\\HQ}
+%   \ArchiLayer[layer=business]{lb}{Business Cooperation \& Product}{prod,cont,rep,ev,inter,bif,col,loc}
+%   \ArchiCompose[label pos=n]{prod}{cont}{composes}
+%   \ArchiRealize[label pos=n]{rep}{cont}{realizes}
+%   \ArchiTrigger[label pos=n]{ev}{inter}{}
+%   \ArchiRealize{inter}{prod}{}
+%   \ArchiAssign{col}{inter}{}
+%   \ArchiServing{bif}{cont}{}
+%   \ArchiAssign{loc}{col}{}
+% \end{archimate}}
+% \end{center}
+%
+% \subsection{Application Cooperation Viewpoint}
+% \textbf{Purpose:} Maps runtime dependencies, event-driven flows, and data access across
+% cooperating software components, functions, and interfaces.
+%
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \ApplicationEvent[at={(0,4.2)}]{aev}{Order\\Submitted}
+%   \ApplicationProcess[at={(4.4,4.2)}]{aproc}{Validate\\Order}
+%   \ApplicationInteraction[at={(8.8,4.2)}]{aint}{Fraud Check\\Handshake}
+%   \ApplicationComponent[at={(0,1.9)}]{erp}{Order ERP}
+%   \DataObject[at={(4.4,1.9)}]{dobj}{Order Ledger}
+%   \ApplicationFunction[at={(8.8,1.9)}]{afn}{Risk Scoring\\Engine}
+%   \ApplicationCollaboration[at={(6.6,-0.2)}]{acol}{Checkout\\Mesh}
+%   \ArchiLayer[layer=application]{la}{Application Cooperation}{aev,aproc,aint,erp,acol,afn,dobj}
+%   \ArchiTrigger{aev}{aproc}{}
+%   \ArchiFlow[label pos=n]{aproc}{aint}{payload}
+%   \ArchiAssign{erp}{aproc}{}
+%   \ArchiAssign{acol}{afn}{}
+%   \ArchiAccessReadWrite[label pos=e]{aproc}{dobj}{R/W}
+%   \ArchiAccessRead[label pos=n]{afn}{dobj}{read}
+% \end{archimate}}
+% \end{center}
+%
+% \subsection{Technology \& Technology Usage Viewpoint}
+% \textbf{Purpose:} Details hardware devices, system software, communication networks,
+% logical paths, technology interfaces, and deployable artifacts supporting application
+% workloads.
+%
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \TechnologyService[at={(4.2,4.4)}]{tsvc}{Managed K8s\\Service}
+%   \TechnologyInterface[at={(0,4.4)}]{tif}{gRPC\\Endpoint}
+%   \TechnologyEvent[at={(8.4,4.4)}]{tev}{Failover\\Alert}
+%   \Device[at={(0,2.2)}]{dev}{Blade Server\\Cluster}
+%   \SystemSoftware[at={(4.2,2.2)}]{sw}{Kubernetes\\Control Plane}
+%   \TechnologyFunction[at={(8.4,2.2)}]{tfn}{Auto-Scaling\\Daemon}
+%   \CommunicationNetwork[at={(0,0)}]{net}{Core Fiber\\Backbone}
+%   \Path[at={(4.2,0)}]{pth}{Encrypted TLS\\Tunnel}
+%   \Artifact[at={(8.4,0)}]{art}{Container\\Image}
+%   \ArchiLayer[layer=technology]{lt}{Technology Infrastructure}{tsvc,tif,tev,dev,sw,tfn,net,pth,art}
+%   \ArchiCompose{tsvc}{tif}{}
+%   \ArchiRealize{sw}{tsvc}{}
+%   \ArchiAssign{dev}{sw}{}
+%   \ArchiTrigger{tev}{tfn}{}
+%   \ArchiRealize{net}{pth}{}
+%   \ArchiServing{pth}{dev}{}
+%   \ArchiAssign{dev}{art}{}
+% \end{archimate}}
+% \end{center}
+%
+% \subsection{Motivation \& Goal Realization Viewpoint}
+% \textbf{Purpose:} Connects executive stakeholders and business drivers through measurable
+% assessments, goals, outcomes, meaning, principles, requirements, and constraints.
+%
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \Stakeholder[at={(0,4.2)}]{st}{Board of\\Directors}
+%   \Driver[at={(4.2,4.2)}]{dr}{Digital\\Profitability}
+%   \Assessment[at={(8.4,4.2)}]{as}{High Claim\\Processing Cost}
+%   \Goal[at={(4.2,2.1)}]{gl}{Reduce Operating\\Cost by 25\%}
+%   \Outcome[at={(8.4,2.1)}]{oc}{Automated STP\\Claims Flow}
+%   \Principle[at={(0,0)}]{pr}{Cloud-First\\Architecture}
+%   \Requirement[at={(4.2,0)}]{rq}{API-Driven\\Claim Intake}
+%   \Constraint[at={(8.4,0)}]{cn}{LGPD / GDPR\\Compliance}
+%   \ArchiLayer[layer=motivation]{lm}{Motivation Layer}{st,dr,as,gl,oc,pr,rq,cn}
+%   \ArchiAssoc{st}{dr}{}
+%   \ArchiAssoc{as}{dr}{}
+%   \ArchiInfluence[label pos=e]{dr}{gl}{+}
+%   \ArchiRealize{oc}{gl}{}
+%   \ArchiInfluence[label pos=n]{pr}{gl}{+}
+%   \ArchiRealize{rq}{gl}{}
+%   \ArchiInfluence[label pos=e]{cn}{rq}{-}
+% \end{archimate}}
+% \end{center}
+%
+% \subsection{Strategy, Physical, and Implementation \& Migration Viewpoints}
+% Standalone compilable examples for the \textbf{Capability \& Value Stream Viewpoint}
+% (\texttt{examples/ex-strategy.tex}), \textbf{Physical Viewpoint}
+% (\texttt{examples/ex-physical.tex}), \textbf{Application Usage Viewpoint}
+% (\texttt{examples/ex-app-usage.tex}), and \textbf{Implementation \& Migration Viewpoint}
+% (\texttt{examples/ex-migration.tex}) are included in the repository and rendered on the
+% project web page.
+%
+% \begin{center}
+% \diagramfit{%
+% \begin{archimate}
+%   \Plateau[at={(0,2.5)}]{p0}{Baseline\\Architecture}
+%   \Gap[at={(4.4,2.5)}]{g1}{Legacy ERP\\Gap}
+%   \Plateau[at={(8.8,2.5)}]{p1}{Target Cloud\\Architecture}
+%   \WorkPackage[at={(2.2,0)}]{wp1}{Data Migration\\Program}
+%   \WorkPackage[at={(6.6,0)}]{wp2}{API Gateway\\Rollout}
+%   \ArchiAnd[at={(4.4,1.25)}]{j1}
+%   \ArchiLayer[layer=migration]{lmig}{Implementation \& Migration}{p0,g1,p1,wp1,wp2,j1}
+%   \ArchiAssoc{p0}{g1}{}
+%   \ArchiAssoc{g1}{p1}{}
+%   \ArchiTrigger{wp1}{j1}{}
+%   \ArchiTrigger{wp2}{j1}{}
+%   \ArchiRealize{j1}{p1}{}
+% \end{archimate}}
+% \end{center}
+%
 % \StopEventually{}
+% \clearpage
 %
 % \section{Implementation}
 % \iffalse
@@ -174,12 +502,14 @@
 % \fi
 %
 % \subsection{Package Header and Dependencies}
-% We require \textsf{modeltex-base} (which loads TikZ, \texttt{arrows.meta}, \texttt{positioning},
-% and \texttt{calc}) and add \texttt{fit} and \texttt{backgrounds} so layer bands and groupings
-% wrap child nodes automatically without manual box coordinates.
+% \textsf{modeltex-archimate} requires \textsf{modeltex-base} (which loads TikZ,
+% \texttt{arrows.meta}, \texttt{positioning}, and \texttt{calc}) and enables \texttt{fit},
+% \texttt{backgrounds}, \texttt{shapes.misc}, \texttt{shapes.geometric}, and
+% \texttt{shapes.symbols} for automatic containers, chamfered boxes, ellipses, clouds, and
+% wavy-bottom deliverables/representations.
 %    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-archimate}[2026/12/20 v0.5.0 ArchiMate 3.2 diagrams with TikZ]
+\ProvidesPackage{modeltex-archimate}[2026/12/20 v1.0.0 Complete ArchiMate 3.2 diagrams with TikZ]
 \RequirePackage{modeltex-base}
 \usetikzlibrary{fit,backgrounds,shapes.misc,shapes.geometric,shapes.symbols}
 \modeltexDefaultRoute{straight}
@@ -187,7 +517,9 @@
 %
 % \subsection{Official ArchiMate 3.2 Color Palette}
 % The Open Group specification recommends pastel yellow for Business, cyan for Application,
-% and green for Technology. We define paired fill, border, and soft band colors for each layer.
+% green for Technology/Physical, lavender for Motivation, coral/peach for Strategy, rose for
+% Implementation, and teal for Migration Plateaus/Gaps. Each layer defines paired fill,
+% stroke, and subtle background-band colors.
 %    \begin{modeltexmanualcode}
 \definecolor{archiBusinessFill}{HTML}{FFF9C4}
 \definecolor{archiBusinessDraw}{HTML}{9E8A22}
@@ -209,14 +541,19 @@
 \definecolor{archiImplBand}{HTML}{FFF5F8}
 \definecolor{archiPlatFill}{HTML}{D1FAE5}
 \definecolor{archiPlatDraw}{HTML}{0F766E}
+\definecolor{archiLocFill}{HTML}{FFE8CC}
+\definecolor{archiLocDraw}{HTML}{B45309}
 \definecolor{archiGroupFill}{HTML}{F8FAFC}
 \definecolor{archiGroupDraw}{HTML}{64748B}
 %    \end{modeltexmanualcode}
 %
 % \subsection{Top-Right Corner Notation Icons}
-% ArchiMate~3.2 distinguishes element types via compact icons in the top-right corner of each box.
-% Each helper below draws inside TikZ's \texttt{path picture} using offsets relative to
-% \texttt{path picture bounding box.north east}, keeping icons sharp at any zoom level.
+% Every icon draws inside TikZ's \texttt{path picture} relative to
+% \texttt{path picture bounding box.north east}. Because \texttt{path picture} inherits
+% \texttt{rounded corners} from behavioral parent nodes, every polygonal icon explicitly
+% specifies \texttt{sharp corners}. Layer-shared icons accept a single stroke color
+% parameter \texttt{\#1} so one definition serves Business, Application, Technology,
+% Motivation, and Implementation layers consistently.
 %    \begin{modeltexmanualcode}
 \tikzset{
   % Base geometry shared by all ArchiMate elements
@@ -230,7 +567,7 @@
     align=center,
     font=\small
   },
-  % --- Corner icon helpers (drawn inside path picture relative to north east) ---
+  % --- Shared / parameterized corner icon helpers ---
   archi icon actor/.style={
     path picture={
       \draw[line width=0.55pt,archiBusinessDraw]
@@ -243,24 +580,56 @@
   },
   archi icon role/.style={
     path picture={
-      \draw[line width=0.55pt,archiBusinessDraw,rounded corners=1.2pt]
+      \draw[line width=0.55pt,#1,rounded corners=1.2pt]
         ([xshift=-6.0mm,yshift=-1.9mm]path picture bounding box.north east) rectangle ++(4.0mm,-2.2mm);
-      \draw[line width=0.55pt,archiBusinessDraw]
+      \draw[line width=0.55pt,#1]
         ([xshift=-5.0mm,yshift=-1.9mm]path picture bounding box.north east) -- ++(0,-2.2mm);
+    }
+  },
+  archi icon collab/.style={
+    path picture={
+      \draw[line width=0.55pt,#1]
+        ([xshift=-4.9mm,yshift=-3.2mm]path picture bounding box.north east) circle (1.25mm)
+        ([xshift=-3.3mm,yshift=-3.2mm]path picture bounding box.north east) circle (1.25mm);
+    }
+  },
+  archi icon interface/.style={
+    path picture={
+      \draw[line width=0.55pt,#1]
+        ([xshift=-6.1mm,yshift=-3.1mm]path picture bounding box.north east) -- ++(2.0mm,0);
+      \draw[line width=0.55pt,#1]
+        ([xshift=-3.1mm,yshift=-3.1mm]path picture bounding box.north east) circle (1.0mm);
     }
   },
   archi icon process/.style={
     path picture={
-      \draw[sharp corners,line width=0.55pt,archiBusinessDraw]
+      \draw[sharp corners,line width=0.55pt,#1]
         ([xshift=-6.2mm,yshift=-2.3mm]path picture bounding box.north east) -- ++(2.3mm,0) -- ++(0,0.7mm)
         -- ++(1.6mm,-1.4mm) -- ++(-1.6mm,-1.4mm) -- ++(0,0.7mm) -- ++(-2.3mm,0) -- cycle;
     }
   },
   archi icon function/.style={
     path picture={
-      \draw[sharp corners,line width=0.55pt,archiBusinessDraw]
+      \draw[sharp corners,line width=0.55pt,#1]
         ([xshift=-5.5mm,yshift=-4.9mm]path picture bounding box.north east) -- ++(0,2.0mm) -- ++(1.5mm,1.1mm)
         -- ++(1.5mm,-1.1mm) -- ++(0,-2.0mm) -- ++(-1.5mm,1.1mm) -- cycle;
+    }
+  },
+  archi icon interaction/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,#1]
+        ([xshift=-4.4mm,yshift=-1.8mm]path picture bounding box.north east)
+          arc[start angle=90,end angle=270,radius=1.45mm] -- cycle;
+      \draw[sharp corners,line width=0.55pt,#1]
+        ([xshift=-3.6mm,yshift=-1.8mm]path picture bounding box.north east)
+          arc[start angle=90,end angle=-90,radius=1.45mm] -- cycle;
+    }
+  },
+  archi icon event/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,#1]
+        ([xshift=-6.2mm,yshift=-2.1mm]path picture bounding box.north east) -- ++(3.0mm,0)
+        arc[start angle=90,end angle=-90,radius=1.15mm] -- ++(-3.0mm,0) -- ++(0.9mm,1.15mm) -- cycle;
     }
   },
   archi icon service/.style={
@@ -269,22 +638,50 @@
         ([xshift=-6.8mm,yshift=-2.0mm]path picture bounding box.north east) rectangle ++(4.0mm,-2.0mm);
     }
   },
+  archi passive bar/.style={
+    path picture={
+      \draw[line width=0.55pt,#1]
+        ([yshift=-2.6mm]path picture bounding box.north west) --
+        ([yshift=-2.6mm]path picture bounding box.north east);
+    }
+  },
+  archi contract bars/.style={
+    path picture={
+      \draw[line width=0.55pt,#1]
+        ([yshift=-2.4mm]path picture bounding box.north west) --
+        ([yshift=-2.4mm]path picture bounding box.north east)
+        ([yshift=2.4mm]path picture bounding box.south west) --
+        ([yshift=2.4mm]path picture bounding box.south east);
+    }
+  },
+  archi product bar/.style={
+    path picture={
+      \fill[archiBusinessDraw!22]
+        (path picture bounding box.north west) rectangle
+        ([yshift=-2.5mm]path picture bounding box.north);
+      \draw[line width=0.55pt,archiBusinessDraw]
+        ([yshift=-2.5mm]path picture bounding box.north west) --
+        ([yshift=-2.5mm]path picture bounding box.north east)
+        (path picture bounding box.north) -- ([yshift=-2.5mm]path picture bounding box.north);
+    }
+  },
+  % --- Application & Technology specific corner icons ---
   archi icon component/.style={
     path picture={
-      \draw[line width=0.55pt,archiAppDraw,fill=archiAppFill]
+      \draw[sharp corners,line width=0.55pt,archiAppDraw,fill=archiAppFill]
         ([xshift=-5.4mm,yshift=-1.7mm]path picture bounding box.north east) rectangle ++(3.4mm,-3.9mm);
-      \draw[line width=0.55pt,archiAppDraw,fill=archiAppFill]
+      \draw[sharp corners,line width=0.55pt,archiAppDraw,fill=archiAppFill]
         ([xshift=-6.2mm,yshift=-2.3mm]path picture bounding box.north east) rectangle ++(1.5mm,-0.9mm);
-      \draw[line width=0.55pt,archiAppDraw,fill=archiAppFill]
+      \draw[sharp corners,line width=0.55pt,archiAppDraw,fill=archiAppFill]
         ([xshift=-6.2mm,yshift=-4.0mm]path picture bounding box.north east) rectangle ++(1.5mm,-0.9mm);
     }
   },
-  archi icon interface/.style={
+  archi icon device/.style={
     path picture={
-      \draw[line width=0.55pt,archiAppDraw]
-        ([xshift=-6.1mm,yshift=-3.1mm]path picture bounding box.north east) -- ++(2.0mm,0);
-      \draw[line width=0.55pt,archiAppDraw]
-        ([xshift=-3.1mm,yshift=-3.1mm]path picture bounding box.north east) circle (1.0mm);
+      \draw[sharp corners,line width=0.55pt,archiTechDraw]
+        ([xshift=-6.0mm,yshift=-1.9mm]path picture bounding box.north east) rectangle ++(3.8mm,-2.3mm);
+      \draw[sharp corners,line width=0.55pt,archiTechDraw]
+        ([xshift=-5.3mm,yshift=-4.2mm]path picture bounding box.north east) -- ++(-0.6mm,-0.9mm) -- ++(3.6mm,0) -- ++(-0.6mm,0.9mm);
     }
   },
   archi icon software/.style={
@@ -293,6 +690,23 @@
         ([xshift=-3.5mm,yshift=-3.2mm]path picture bounding box.north east) circle (1.4mm);
       \draw[line width=0.55pt,archiTechDraw,fill=archiTechFill]
         ([xshift=-4.4mm,yshift=-3.9mm]path picture bounding box.north east) circle (1.4mm);
+    }
+  },
+  archi icon path/.style={
+    path picture={
+      \draw[line width=0.55pt,archiTechDraw,densely dashed,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}]
+        ([xshift=-6.6mm,yshift=-3.3mm]path picture bounding box.north east) -- ++(4.6mm,0);
+    }
+  },
+  archi icon network/.style={
+    path picture={
+      \draw[line width=0.55pt,archiTechDraw]
+        ([xshift=-5.8mm,yshift=-4.7mm]path picture bounding box.north east) -- ++(1.3mm,2.6mm) -- ++(2.2mm,0) -- ++(-1.3mm,-2.6mm) -- cycle;
+      \fill[archiTechDraw]
+        ([xshift=-5.8mm,yshift=-4.7mm]path picture bounding box.north east) circle (0.45mm)
+        ([xshift=-4.5mm,yshift=-2.1mm]path picture bounding box.north east) circle (0.45mm)
+        ([xshift=-2.3mm,yshift=-2.1mm]path picture bounding box.north east) circle (0.45mm)
+        ([xshift=-3.6mm,yshift=-4.7mm]path picture bounding box.north east) circle (0.45mm);
     }
   },
   archi icon artifact/.style={
@@ -434,14 +848,7 @@
         ([xshift=-3.4mm,yshift=-4.9mm]path picture bounding box.north east) -- ++(1.0mm,0.9mm) -- ++(0,2.0mm);
     }
   },
-  % --- Implementation & Migration corner icons ---
-  archi icon impevent/.style={
-    path picture={
-      \draw[sharp corners,line width=0.55pt,archiImplDraw]
-        ([xshift=-6.2mm,yshift=-2.3mm]path picture bounding box.north east) -- ++(3.0mm,0)
-        arc[start angle=90,end angle=-90,radius=1.15mm] -- ++(-3.0mm,0) -- ++(0.9mm,1.15mm) -- cycle;
-    }
-  },
+  % --- Implementation, Migration & Composite corner icons ---
   archi icon plateau/.style={
     path picture={
       \draw[sharp corners,line width=0.55pt,archiPlatDraw]
@@ -459,28 +866,17 @@
         ([xshift=-6.3mm,yshift=-4.1mm]path picture bounding box.north east) -- ++(4.2mm,0);
     }
   },
-  archi 3d plateau/.style={
-    append after command={
-      \pgfextra{
-        \begin{pgfinterruptpath}
-          \draw[draw=archiPlatDraw,fill=archiPlatFill!80!black!20,line join=round]
-            (\tikzlastnode.north west) -- ++(2.2mm,2.0mm) -- ([xshift=2.2mm,yshift=2.0mm]\tikzlastnode.north east)
-            -- (\tikzlastnode.north east) -- cycle;
-          \draw[draw=archiPlatDraw,fill=archiPlatFill!65!black!25,line join=round]
-            (\tikzlastnode.north east) -- ++(2.2mm,2.0mm) -- ([xshift=2.2mm,yshift=2.0mm]\tikzlastnode.south east)
-            -- (\tikzlastnode.south east) -- cycle;
-        \end{pgfinterruptpath}
-      }
-    }
-  },
-  archi passive bar/.style={
+  archi icon location/.style={
     path picture={
-      \draw[line width=0.55pt,#1]
-        ([yshift=-2.6mm]path picture bounding box.north west) --
-        ([yshift=-2.6mm]path picture bounding box.north east);
+      \draw[line width=0.55pt,archiLocDraw]
+        ([xshift=-4.0mm,yshift=-2.9mm]path picture bounding box.north east) circle (1.2mm);
+      \draw[line width=0.55pt,archiLocDraw]
+        ([xshift=-5.0mm,yshift=-3.5mm]path picture bounding box.north east) --
+        ([xshift=-4.0mm,yshift=-5.4mm]path picture bounding box.north east) --
+        ([xshift=-3.0mm,yshift=-3.5mm]path picture bounding box.north east);
     }
   },
-  % 3D isometric bevels for Technology Node and Device
+  % --- 3D isometric bevels for Technology Node, Device, Equipment, Facility, Plateau ---
   archi 3d box/.style={
     append after command={
       \pgfextra{
@@ -494,38 +890,72 @@
         \end{pgfinterruptpath}
       }
     }
+  },
+  archi 3d plateau/.style={
+    append after command={
+      \pgfextra{
+        \begin{pgfinterruptpath}
+          \draw[draw=archiPlatDraw,fill=archiPlatFill!80!black!20,line join=round]
+            (\tikzlastnode.north west) -- ++(2.2mm,2.0mm) -- ([xshift=2.2mm,yshift=2.0mm]\tikzlastnode.north east)
+            -- (\tikzlastnode.north east) -- cycle;
+          \draw[draw=archiPlatDraw,fill=archiPlatFill!65!black!25,line join=round]
+            (\tikzlastnode.north east) -- ++(2.2mm,2.0mm) -- ([xshift=2.2mm,yshift=2.0mm]\tikzlastnode.south east)
+            -- (\tikzlastnode.south east) -- cycle;
+        \end{pgfinterruptpath}
+      }
+    }
   }
 }
 %    \end{modeltexmanualcode}
 %
 % \subsection{Layer Element Styles (TikZ Language)}
-% Each style combines the layer palette, ArchiMate's structural/behavioral corner convention
-% (sharp corners for active/passive structure, rounded corners for behavior, capsule for services),
-% and the matching corner icon.
+% Every ArchiMate~3.2 element maps to a dedicated TikZ style combining its layer palette,
+% aspect corner geometry, and normative corner icon.
 %    \begin{modeltexmanualcode}
 \tikzset{
-  % Business Layer
+  % Business Layer (13 elements)
   archi business actor/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon actor},
-  archi business role/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon role},
-  archi business process/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=6pt,archi icon process},
-  archi business function/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=6pt,archi icon function},
+  archi business role/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon role=archiBusinessDraw},
+  archi business collaboration/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon collab=archiBusinessDraw},
+  archi business interface/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon interface=archiBusinessDraw},
+  archi business process/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=6pt,archi icon process=archiBusinessDraw},
+  archi business function/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=6pt,archi icon function=archiBusinessDraw},
+  archi business interaction/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=6pt,archi icon interaction=archiBusinessDraw},
+  archi business event/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=6pt,archi icon event=archiBusinessDraw},
   archi business service/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=13pt,archi icon service=archiBusinessDraw},
   archi business object/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi passive bar=archiBusinessDraw},
-  % Application Layer
+  archi contract/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi contract bars=archiBusinessDraw},
+  archi representation/.style={archi base,tape,tape bend top=none,tape bend bottom=in and out,tape bend height=4pt,
+    draw=archiBusinessDraw,fill=archiBusinessFill,minimum height=1.28cm},
+  archi product/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi product bar},
+  % Application Layer (9 elements)
   archi application component/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon component},
+  archi application collaboration/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon collab=archiAppDraw},
+  archi application interface/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon interface=archiAppDraw},
+  archi application function/.style={archi base,draw=archiAppDraw,fill=archiAppFill,rounded corners=6pt,archi icon function=archiAppDraw},
+  archi application interaction/.style={archi base,draw=archiAppDraw,fill=archiAppFill,rounded corners=6pt,archi icon interaction=archiAppDraw},
+  archi application process/.style={archi base,draw=archiAppDraw,fill=archiAppFill,rounded corners=6pt,archi icon process=archiAppDraw},
+  archi application event/.style={archi base,draw=archiAppDraw,fill=archiAppFill,rounded corners=6pt,archi icon event=archiAppDraw},
   archi application service/.style={archi base,draw=archiAppDraw,fill=archiAppFill,rounded corners=13pt,archi icon service=archiAppDraw},
-  archi application interface/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon interface},
   archi data object/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi passive bar=archiAppDraw},
-  % Technology Layer
+  % Technology Layer (13 elements)
   archi technology node/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box},
-  archi device/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box},
+  archi device/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box,archi icon device},
   archi system software/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon software},
+  archi technology collaboration/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon collab=archiTechDraw},
+  archi technology interface/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon interface=archiTechDraw},
+  archi path/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon path},
+  archi communication network/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon network},
+  archi technology function/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=6pt,archi icon function=archiTechDraw},
+  archi technology process/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=6pt,archi icon process=archiTechDraw},
+  archi technology interaction/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=6pt,archi icon interaction=archiTechDraw},
+  archi technology event/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=6pt,archi icon event=archiTechDraw},
   archi technology service/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=13pt,archi icon service=archiTechDraw},
   archi artifact/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon artifact},
-  % Motivation Layer (chamfered rectangle per ArchiMate 3.2 specification)
+  % Motivation Layer (10 elements)
   archi mot base/.style={archi base,chamfered rectangle,chamfered rectangle xsep=5pt,chamfered rectangle ysep=5pt,
     draw=archiMotDraw,fill=archiMotFill},
-  archi stakeholder/.style={archi mot base,archi icon role},
+  archi stakeholder/.style={archi mot base,archi icon role=archiMotDraw},
   archi driver/.style={archi mot base,archi icon driver},
   archi assessment/.style={archi mot base,archi icon assessment},
   archi goal/.style={archi mot base,archi icon goal},
@@ -533,33 +963,37 @@
   archi principle/.style={archi mot base,archi icon principle},
   archi requirement/.style={archi mot base,archi icon requirement},
   archi constraint/.style={archi mot base,archi icon constraint},
+  archi meaning/.style={archi base,cloud,cloud puffs=10,cloud puff arc=110,aspect=2.4,
+    inner xsep=1pt,inner ysep=1pt,minimum width=2.4cm,minimum height=0.88cm,text width=1.9cm,
+    draw=archiMotDraw,fill=archiMotFill},
   archi value/.style={archi base,ellipse,draw=archiMotDraw,fill=archiMotFill,minimum height=1.15cm},
-  % Strategy Layer
+  % Strategy Layer (4 elements)
   archi resource/.style={archi base,draw=archiStratDraw,fill=archiStratFill,archi icon resource},
   archi capability/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon capability},
   archi value stream/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon valuestream},
   archi course of action/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon course},
-  % Physical Layer
+  % Physical Layer (4 elements)
   archi equipment/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box,archi icon equipment},
   archi facility/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box,archi icon facility},
   archi distribution network/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon distnet},
   archi material/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon material},
-  % Implementation & Migration Layer
+  % Implementation & Migration Layer (5 elements)
   archi work package/.style={archi base,draw=archiImplDraw,fill=archiImplFill,rounded corners=6pt},
   archi deliverable/.style={archi base,tape,tape bend top=none,tape bend bottom=in and out,tape bend height=4pt,
     draw=archiImplDraw,fill=archiImplFill,minimum height=1.28cm},
-  archi implementation event/.style={archi base,draw=archiImplDraw,fill=archiImplFill,rounded corners=6pt,archi icon impevent},
+  archi implementation event/.style={archi base,draw=archiImplDraw,fill=archiImplFill,rounded corners=6pt,archi icon event=archiImplDraw},
   archi plateau/.style={archi base,draw=archiPlatDraw,fill=archiPlatFill,archi 3d plateau,archi icon plateau},
   archi gap/.style={archi base,draw=archiPlatDraw,fill=archiPlatFill,dashed,rounded corners=8pt,archi icon gap},
-  % Junctions
+  % Composite / Other & Junctions
+  archi location/.style={archi base,draw=archiLocDraw,fill=archiLocFill,archi icon location},
   archi and/.style={draw=black,fill=black,circle,minimum size=2.6mm,inner sep=0pt},
   archi or/.style={draw=black,fill=white,circle,minimum size=2.8mm,inner sep=0pt,line width=0.7pt}
 }
 %    \end{modeltexmanualcode}
 %
 % \subsection{Normative Relationship Styles}
-% All ten ArchiMate~3.2 relationship styles use \texttt{arrows.meta} tips so arrowheads scale
-% uniformly and remain crisp across pdfLaTeX and LuaLaTeX.
+% All eleven ArchiMate~3.2 relationships—including read/write/unspecified Access variants
+% and Directed Association—use \texttt{arrows.meta} tips for crisp vector output.
 %    \begin{modeltexmanualcode}
 \tikzset{
   archi serving/.style={arrows={-{Straight Barb[length=2.4mm,width=2.2mm]}}},
@@ -568,43 +1002,66 @@
   archi trigger/.style={arrows={-{Stealth[length=2.4mm]}}},
   archi flow/.style={dashed,arrows={-{Stealth[length=2.4mm]}}},
   archi access/.style={densely dotted,arrows={-{Straight Barb[length=2.2mm]}}},
+  archi access read/.style={densely dotted,arrows={{Straight Barb[length=2.2mm]}-}},
+  archi access rw/.style={densely dotted,arrows={{Straight Barb[length=2.2mm]}-{Straight Barb[length=2.2mm]}}},
+  archi access none/.style={densely dotted,arrows={-}},
   archi compose/.style={arrows={{Diamond[length=2.8mm,width=1.9mm,fill=black]}-}},
   archi aggregate/.style={arrows={{Diamond[open,length=2.8mm,width=1.9mm,fill=white]}-}},
   archi specialize/.style={arrows={-{Triangle[open,length=2.5mm,width=2.3mm,fill=white]}}},
   archi influence/.style={dashed,arrows={-{Straight Barb[length=2.4mm,width=2.2mm]}}},
-  archi assoc/.style={arrows={-}}
+  archi assoc/.style={arrows={-}},
+  archi assoc directed/.style={arrows={-{Straight Barb[left,length=2.5mm,width=2.4mm]}}}
 }
 %    \end{modeltexmanualcode}
 %
-% \subsection{Easy Language: Environment and Element Macros}
-% Every element macro delegates directly to \cs{modeltexMake} from \textsf{modeltex-base},
-% guaranteeing uniform handling of \texttt{at=\{(x,y)\}}, \texttt{color=}, and extra TikZ keys.
+% \subsection{Easy Language: Environment and All 60 Element Macros}
+% Every element macro delegates directly to \cs{modeltexMake} from \textsf{modeltex-base}.
 %    \begin{modeltexmanualcode}
 \newenvironment{archimate}[1][]{\begin{modeltexpicture}[#1]}{\end{modeltexpicture}}
 
-% Business Layer elements
+% Business Layer (13)
 \newcommand\BusinessActor[3][]{\modeltexMake{archi business actor}{#1}{#2}{#3}}
 \newcommand\BusinessRole[3][]{\modeltexMake{archi business role}{#1}{#2}{#3}}
+\newcommand\BusinessCollaboration[3][]{\modeltexMake{archi business collaboration}{#1}{#2}{#3}}
+\newcommand\BusinessInterface[3][]{\modeltexMake{archi business interface}{#1}{#2}{#3}}
 \newcommand\BusinessProcess[3][]{\modeltexMake{archi business process}{#1}{#2}{#3}}
 \newcommand\BusinessFunction[3][]{\modeltexMake{archi business function}{#1}{#2}{#3}}
+\newcommand\BusinessInteraction[3][]{\modeltexMake{archi business interaction}{#1}{#2}{#3}}
+\newcommand\BusinessEvent[3][]{\modeltexMake{archi business event}{#1}{#2}{#3}}
 \newcommand\BusinessService[3][]{\modeltexMake{archi business service}{#1}{#2}{#3}}
 \newcommand\BusinessObject[3][]{\modeltexMake{archi business object}{#1}{#2}{#3}}
+\newcommand\Contract[3][]{\modeltexMake{archi contract}{#1}{#2}{#3}}
+\newcommand\Representation[3][]{\modeltexMake{archi representation}{#1}{#2}{#3}}
+\newcommand\Product[3][]{\modeltexMake{archi product}{#1}{#2}{#3}}
 
-% Application Layer elements
+% Application Layer (9)
 \newcommand\ApplicationComponent[3][]{\modeltexMake{archi application component}{#1}{#2}{#3}}
-\newcommand\ApplicationService[3][]{\modeltexMake{archi application service}{#1}{#2}{#3}}
+\newcommand\ApplicationCollaboration[3][]{\modeltexMake{archi application collaboration}{#1}{#2}{#3}}
 \newcommand\ApplicationInterface[3][]{\modeltexMake{archi application interface}{#1}{#2}{#3}}
+\newcommand\ApplicationFunction[3][]{\modeltexMake{archi application function}{#1}{#2}{#3}}
+\newcommand\ApplicationInteraction[3][]{\modeltexMake{archi application interaction}{#1}{#2}{#3}}
+\newcommand\ApplicationProcess[3][]{\modeltexMake{archi application process}{#1}{#2}{#3}}
+\newcommand\ApplicationEvent[3][]{\modeltexMake{archi application event}{#1}{#2}{#3}}
+\newcommand\ApplicationService[3][]{\modeltexMake{archi application service}{#1}{#2}{#3}}
 \newcommand\DataObject[3][]{\modeltexMake{archi data object}{#1}{#2}{#3}}
 
-% Technology Layer elements
+% Technology Layer (13)
 \newcommand\TechnologyNode[3][]{\modeltexMake{archi technology node}{#1}{#2}{#3}}
 \newcommand\ArchiNode[3][]{\modeltexMake{archi technology node}{#1}{#2}{#3}}
 \newcommand\Device[3][]{\modeltexMake{archi device}{#1}{#2}{#3}}
 \newcommand\SystemSoftware[3][]{\modeltexMake{archi system software}{#1}{#2}{#3}}
+\newcommand\TechnologyCollaboration[3][]{\modeltexMake{archi technology collaboration}{#1}{#2}{#3}}
+\newcommand\TechnologyInterface[3][]{\modeltexMake{archi technology interface}{#1}{#2}{#3}}
+\newcommand\Path[3][]{\modeltexMake{archi path}{#1}{#2}{#3}}
+\newcommand\CommunicationNetwork[3][]{\modeltexMake{archi communication network}{#1}{#2}{#3}}
+\newcommand\TechnologyFunction[3][]{\modeltexMake{archi technology function}{#1}{#2}{#3}}
+\newcommand\TechnologyProcess[3][]{\modeltexMake{archi technology process}{#1}{#2}{#3}}
+\newcommand\TechnologyInteraction[3][]{\modeltexMake{archi technology interaction}{#1}{#2}{#3}}
+\newcommand\TechnologyEvent[3][]{\modeltexMake{archi technology event}{#1}{#2}{#3}}
 \newcommand\TechnologyService[3][]{\modeltexMake{archi technology service}{#1}{#2}{#3}}
 \newcommand\Artifact[3][]{\modeltexMake{archi artifact}{#1}{#2}{#3}}
 
-% Motivation Layer elements
+% Motivation Layer (10)
 \newcommand\Stakeholder[3][]{\modeltexMake{archi stakeholder}{#1}{#2}{#3}}
 \newcommand\Driver[3][]{\modeltexMake{archi driver}{#1}{#2}{#3}}
 \newcommand\Assessment[3][]{\modeltexMake{archi assessment}{#1}{#2}{#3}}
@@ -613,35 +1070,37 @@
 \newcommand\Principle[3][]{\modeltexMake{archi principle}{#1}{#2}{#3}}
 \newcommand\Requirement[3][]{\modeltexMake{archi requirement}{#1}{#2}{#3}}
 \newcommand\Constraint[3][]{\modeltexMake{archi constraint}{#1}{#2}{#3}}
+\newcommand\Meaning[3][]{\modeltexMake{archi meaning}{#1}{#2}{#3}}
 \newcommand\ArchiValue[3][]{\modeltexMake{archi value}{#1}{#2}{#3}}
 
-% Strategy Layer elements
+% Strategy Layer (4)
 \newcommand\Resource[3][]{\modeltexMake{archi resource}{#1}{#2}{#3}}
 \newcommand\Capability[3][]{\modeltexMake{archi capability}{#1}{#2}{#3}}
 \newcommand\ValueStream[3][]{\modeltexMake{archi value stream}{#1}{#2}{#3}}
 \newcommand\CourseOfAction[3][]{\modeltexMake{archi course of action}{#1}{#2}{#3}}
 
-% Physical Layer elements
+% Physical Layer (4)
 \newcommand\Equipment[3][]{\modeltexMake{archi equipment}{#1}{#2}{#3}}
 \newcommand\Facility[3][]{\modeltexMake{archi facility}{#1}{#2}{#3}}
 \newcommand\DistributionNetwork[3][]{\modeltexMake{archi distribution network}{#1}{#2}{#3}}
 \newcommand\Material[3][]{\modeltexMake{archi material}{#1}{#2}{#3}}
 
-% Implementation & Migration elements
+% Implementation & Migration Layer (5)
 \newcommand\WorkPackage[3][]{\modeltexMake{archi work package}{#1}{#2}{#3}}
 \newcommand\Deliverable[3][]{\modeltexMake{archi deliverable}{#1}{#2}{#3}}
 \newcommand\ImplementationEvent[3][]{\modeltexMake{archi implementation event}{#1}{#2}{#3}}
 \newcommand\Plateau[3][]{\modeltexMake{archi plateau}{#1}{#2}{#3}}
 \newcommand\Gap[3][]{\modeltexMake{archi gap}{#1}{#2}{#3}}
 
-% Junctions (AND / OR)
+% Composite & Junctions
+\newcommand\Location[3][]{\modeltexMake{archi location}{#1}{#2}{#3}}
 \newcommand\ArchiAnd[2][]{\modeltexMake{archi and}{#1}{#2}{}}
 \newcommand\ArchiOr[2][]{\modeltexMake{archi or}{#1}{#2}{}}
 %    \end{modeltexmanualcode}
 %
 % \subsection{Background Containers: \cs{ArchiLayer} and \cs{ArchiGroup}}
 % Containers iterate over a comma-separated list of existing TikZ node IDs using
-% \cs{modeltexEach} from \textsf{modeltex-base}, build a \texttt{fit} bounding box on the
+% \cs{modeltexEach} from \textsf{modeltex-base}, compute a \texttt{fit} bounding box on the
 % \texttt{background} layer, and place a bold header label at the top-left corner.
 %    \begin{modeltexmanualcode}
 \def\archi@lay@kind{neutral}
@@ -718,6 +1177,7 @@
       at (#2.north west) {#3};
   \end{scope}
   \endgroup}
+\newcommand\Grouping[4][]{\ArchiGroup[#1]{#2}{#3}{#4}}
 %    \end{modeltexmanualcode}
 %
 % \subsection{Easy Language: Relationship Macros}
@@ -745,11 +1205,15 @@
 \newcommand\ArchiTrigger[4][]{\archi@dolink{archi trigger}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiFlow[4][]{\archi@dolink{archi flow}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiAccess[4][]{\archi@dolink{archi access}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiAccessRead[4][]{\archi@dolink{archi access read}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiAccessReadWrite[4][]{\archi@dolink{archi access rw}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiAccessNone[4][]{\archi@dolink{archi access none}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiCompose[4][]{\archi@dolink{archi compose}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiAggregate[4][]{\archi@dolink{archi aggregate}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiSpecialize[4][]{\archi@dolink{archi specialize}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiInfluence[4][]{\archi@dolink{archi influence}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiAssoc[4][]{\archi@dolink{archi assoc}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiAssocDirected[4][]{\archi@dolink{archi assoc directed}{#1}{#2}{#3}{#4}}
 %    \end{modeltexmanualcode}
 % \iffalse
 %</package>

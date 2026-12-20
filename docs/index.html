@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>modeltex-archimate — ArchiMate 3.2 Diagrams for LaTeX &amp; TikZ</title>
-  <meta name="description" content="ArchiMate 3.2 enterprise architecture diagrams for LaTeX and TikZ, built on modeltex-base with normative corner icons, 3D nodes, automatic layer bands, and typed relationships.">
+  <title>modeltex-archimate — Complete ArchiMate 3.2 Diagrams for LaTeX &amp; TikZ</title>
+  <meta name="description" content="Complete Open Group ArchiMate 3.2 enterprise architecture diagrams for LaTeX and TikZ: all 60 elements across 7 layers, 11 normative relationships, 3D nodes, automatic layer bands, and 10 viewpoints over modeltex-base.">
   <meta name="author" content="Geraldo Xexéo">
   <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-archimate/">
   <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-archimate/pt/">
@@ -19,11 +19,11 @@
         <span>ModelTeX<span class="suffix">-archimate</span></span>
       </a>
       <nav class="nav-links">
-        <a href="#overview">Overview</a>
-        <a href="#examples">Examples</a>
-        <a href="#roadmap">Roadmap</a>
+        <a href="#layers">Layers</a>
+        <a href="#viewpoints">Viewpoints</a>
+        <a href="#relationships">Relationships</a>
         <a href="#install">Install</a>
-        <a href="#modeltex-family-prefooter">Family</a>
+        <a href="manual.pdf">Manual PDF</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         <a href="https://github.com/xexeo/ModelTeX-archimate" rel="noopener" target="_blank">GitHub ↗</a>
         <span class="lang-switch" aria-label="Language">
@@ -41,122 +41,446 @@
           <img class="hero-logo" src="logo.png" alt="modeltex-archimate logo">
         </div>
         <div class="badges">
-          <span class="badge stable">v0.5.0</span>
-          <span class="badge neutral">ArchiMate 3.2</span>
-          <span class="badge neutral">LaTeX / TikZ</span>
+          <span class="badge stable">v1.0.0 · Complete Spec</span>
+          <span class="badge neutral">Open Group ArchiMate 3.2</span>
+          <span class="badge neutral">pdfLaTeX &amp; LuaLaTeX</span>
           <span class="badge neutral">LPPL 1.3c</span>
         </div>
-        <h1>ArchiMate 3.2 diagrams for LaTeX, drawn with TikZ</h1>
-        <p class="lead">Model Enterprise Architecture views across all 7 ArchiMate 3.2 layers — Motivation, Strategy, Business, Application, Technology, Physical, and Implementation &amp; Migration — with normative corner icons, 3D nodes/plateaus, AND/OR junctions, automatic layer bands, and typed relationships over <code>modeltex-base</code>.</p>
+        <h1>Complete ArchiMate 3.2 diagrams for LaTeX, drawn with TikZ</h1>
+        <p class="lead">Model every Enterprise Architecture viewpoint in publication-grade vector graphics. All 60 normative ArchiMate 3.2 elements across 7 layers, top-right corner notation icons, 3D nodes &amp; plateaus, automatic <code>fit</code> layer containers, AND/OR junctions, and all 11 relationships — generated from a single commented <code>.dtx</code> source over <code>modeltex-base</code>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="manual.pdf">Manual (PDF)</a>
+          <a class="btn btn-primary" href="manual.pdf">Read the Manual (PDF)</a>
+          <a class="btn btn-gold" href="#viewpoints">Explore 10 Viewpoints</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-archimate" rel="noopener" target="_blank">Source on GitHub ↗</a>
-          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX Catalog ↗</a>
+        </div>
+        <div class="stats-strip" aria-label="Package metrics">
+          <div class="stat-box"><span class="stat-num">60</span><span class="stat-lbl">Normative Elements</span></div>
+          <div class="stat-box"><span class="stat-num">7</span><span class="stat-lbl">ArchiMate Layers</span></div>
+          <div class="stat-box"><span class="stat-num">11</span><span class="stat-lbl">Typed Relationships</span></div>
+          <div class="stat-box"><span class="stat-num">10</span><span class="stat-lbl">Verified Examples</span></div>
+          <div class="stat-box"><span class="stat-num">100%</span><span class="stat-lbl">pdfLaTeX &amp; LuaLaTeX</span></div>
         </div>
       </div>
     </section>
 
-    <section class="alt" id="overview">
+    <section class="alt" id="layers">
       <div class="wrap">
-        <h2 class="sec-title">What is in v0.5.0</h2>
-        <p class="sec-sub">Built from a single commented literate source (<code>modeltex-archimate.dtx</code>) over <code>modeltex-base</code>.</p>
-        <div class="cards-3">
-          <article class="card">
-            <span class="pill-tag">All 7 Layers</span>
-            <h3>Complete ArchiMate 3.2 layers</h3>
-            <p>Business, Application, Technology, Physical (factory/gear/cube), Motivation (chamfered), Strategy (coral), and Implementation &amp; Migration (work packages, deliverables, 3D plateaus, gaps).</p>
+        <h2 class="sec-title">All 7 ArchiMate 3.2 Layers + Composite &amp; Junctions</h2>
+        <p class="sec-sub">Every element combines its official Open Group layer palette, aspect corner geometry (sharp = structure, rounded = behavior, capsule = service, chamfered = motivation, 3D = node/device/facility/equipment/plateau), and crisp top-right corner icon.</p>
+        <div class="layer-grid">
+          <article class="layer-card l-mot">
+            <div class="layer-head"><h3>Motivation Layer</h3><span class="layer-count">10 elements</span></div>
+            <p class="layer-desc">Chamfered lavender boxes, cloud Meaning, and ellipse Value capturing why the architecture exists.</p>
+            <div class="macro-pills">
+              <code>\Stakeholder</code><code>\Driver</code><code>\Assessment</code><code>\Goal</code><code>\Outcome</code>
+              <code>\Principle</code><code>\Requirement</code><code>\Constraint</code><code>\Meaning</code><code>\ArchiValue</code>
+            </div>
           </article>
-          <article class="card">
-            <span class="pill-tag">Containers &amp; Junctions</span>
-            <h3>Layers, groups &amp; AND/OR</h3>
-            <p><code>\ArchiLayer</code> and <code>\ArchiGroup</code> wrap node lists automatically via <code>fit</code>, paired with <code>\ArchiAnd</code> and <code>\ArchiOr</code> junctions.</p>
+
+          <article class="layer-card l-strat">
+            <div class="layer-head"><h3>Strategy Layer</h3><span class="layer-count">4 elements</span></div>
+            <p class="layer-desc">Coral/peach strategic direction, capability-based planning, and end-to-end value streams.</p>
+            <div class="macro-pills">
+              <code>\Resource</code><code>\Capability</code><code>\ValueStream</code><code>\CourseOfAction</code>
+            </div>
           </article>
-          <article class="card">
-            <span class="pill-tag">Relationships</span>
-            <h3>11 typed ArchiMate links</h3>
-            <p><code>\ArchiServing</code>, <code>\ArchiRealize</code>, <code>\ArchiAssign</code>, <code>\ArchiTrigger</code>, <code>\ArchiFlow</code>, <code>\ArchiAccess</code>, <code>\ArchiCompose</code>, <code>\ArchiAggregate</code>, <code>\ArchiSpecialize</code>, <code>\ArchiInfluence</code>, and <code>\ArchiAssoc</code>.</p>
+
+          <article class="layer-card l-bus">
+            <div class="layer-head"><h3>Business Layer</h3><span class="layer-count">13 elements</span></div>
+            <p class="layer-desc">Pastel yellow actors, roles, collaborations, processes, interactions, events, contracts, representations, and products.</p>
+            <div class="macro-pills">
+              <code>\BusinessActor</code><code>\BusinessRole</code><code>\BusinessCollaboration</code><code>\BusinessInterface</code>
+              <code>\BusinessProcess</code><code>\BusinessFunction</code><code>\BusinessInteraction</code><code>\BusinessEvent</code>
+              <code>\BusinessService</code><code>\BusinessObject</code><code>\Contract</code><code>\Representation</code><code>\Product</code>
+            </div>
+          </article>
+
+          <article class="layer-card l-app">
+            <div class="layer-head"><h3>Application Layer</h3><span class="layer-count">9 elements</span></div>
+            <p class="layer-desc">Cyan software components, collaborations, interfaces, services, automated behavior, and data objects.</p>
+            <div class="macro-pills">
+              <code>\ApplicationComponent</code><code>\ApplicationCollaboration</code><code>\ApplicationInterface</code>
+              <code>\ApplicationFunction</code><code>\ApplicationInteraction</code><code>\ApplicationProcess</code>
+              <code>\ApplicationEvent</code><code>\ApplicationService</code><code>\DataObject</code>
+            </div>
+          </article>
+
+          <article class="layer-card l-tech">
+            <div class="layer-head"><h3>Technology Layer</h3><span class="layer-count">13 elements</span></div>
+            <p class="layer-desc">Green 3D computing nodes &amp; devices, system software, communication networks, logical paths, and deployable artifacts.</p>
+            <div class="macro-pills">
+              <code>\TechnologyNode</code><code>\Device</code><code>\SystemSoftware</code><code>\TechnologyCollaboration</code>
+              <code>\TechnologyInterface</code><code>\Path</code><code>\CommunicationNetwork</code><code>\TechnologyFunction</code>
+              <code>\TechnologyProcess</code><code>\TechnologyInteraction</code><code>\TechnologyEvent</code><code>\TechnologyService</code><code>\Artifact</code>
+            </div>
+          </article>
+
+          <article class="layer-card l-phys">
+            <div class="layer-head"><h3>Physical Layer</h3><span class="layer-count">4 elements</span></div>
+            <p class="layer-desc">Physical plants, 3D industrial equipment, raw materials, and logistics distribution networks.</p>
+            <div class="macro-pills">
+              <code>\Equipment</code><code>\Facility</code><code>\DistributionNetwork</code><code>\Material</code>
+            </div>
+          </article>
+
+          <article class="layer-card l-impl">
+            <div class="layer-head"><h3>Implementation &amp; Migration</h3><span class="layer-count">5 elements</span></div>
+            <p class="layer-desc">Rose work packages, wavy-bottom deliverables, events, 3D teal architecture plateaus, and dashed gaps.</p>
+            <div class="macro-pills">
+              <code>\WorkPackage</code><code>\Deliverable</code><code>\ImplementationEvent</code><code>\Plateau</code><code>\Gap</code>
+            </div>
+          </article>
+
+          <article class="layer-card l-comp">
+            <div class="layer-head"><h3>Composite, Containers &amp; Junctions</h3><span class="layer-count">5 helpers</span></div>
+            <p class="layer-desc">Automatic background layer bands, composite groupings, geographic locations, and AND/OR relationship junctions.</p>
+            <div class="macro-pills">
+              <code>\ArchiLayer</code><code>\ArchiGroup</code><code>\Grouping</code><code>\Location</code><code>\ArchiAnd</code><code>\ArchiOr</code>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="examples">
+    <section id="viewpoints">
       <div class="wrap">
-        <h2 class="sec-title">Rendered examples</h2>
-        <p class="sec-sub">Compiled directly from <code>examples/</code> with LuaLaTeX (verified on both pdfLaTeX and LuaLaTeX).</p>
-        <div class="cards-2">
-          <article class="card">
-            <span class="pill-tag">Layered Viewpoint</span>
-            <h3>ArchiSurance Claims Handling (3 layers)</h3>
-            <figure style="margin:12px 0 0;"><img src="ex-layered.png" alt="ArchiMate 3.2 Layered Viewpoint example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+        <h2 class="sec-title">Rendered Viewpoints Gallery</h2>
+        <p class="sec-sub">Every diagram below is compiled directly from <code>examples/</code> and verified on both pdfLaTeX and LuaLaTeX. Click any diagram to zoom, or expand the LaTeX source to copy.</p>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter viewpoints">
+          <button class="filter-btn active" data-filter="all">All (10)</button>
+          <button class="filter-btn" data-filter="core">Core Layers (5)</button>
+          <button class="filter-btn" data-filter="motstrat">Motivation &amp; Strategy (2)</button>
+          <button class="filter-btn" data-filter="physmig">Physical &amp; Migration (2)</button>
+          <button class="filter-btn" data-filter="catalog">Complete Catalog (1)</button>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- 1. Layered -->
+          <article class="gallery-card" data-cat="core">
+            <div class="card-meta"><span class="pill-tag">Layered Viewpoint</span><code>ex-layered.tex</code></div>
+            <h3>ArchiSurance Claims Handling (3 Core Layers)</h3>
+            <p>End-to-end overview linking Customer, Business Services &amp; Processes, Application Components, and 3D Technology Nodes with automatic <code>\ArchiLayer</code> bands.</p>
+            <div class="fig-wrap" data-caption="Layered Viewpoint — ArchiSurance Claims Handling">
+              <img src="ex-layered.png" alt="ArchiMate 3.2 Layered Viewpoint example" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \BusinessActor[at={(0,6.2)}]{cust}{Customer}
+  \BusinessService[at={(4.4,6.2)}]{bserv}{Claim Registration\\Service}
+  \BusinessProcess[at={(4.4,4.2)}]{bproc}{Handle Claim}
+  \ApplicationComponent[at={(2.2,0)}]{acomp1}{CRM System}
+  \TechnologyNode[at={(4.4,-4.3)}]{tnode}{Enterprise\\App Server}
+  \ArchiLayer[layer=business]{layB}{Business Layer}{cust,bserv,bproc}
+  \ArchiServing[label pos=n]{bserv}{cust}{serving}
+  \ArchiRealize[label pos=e]{bproc}{bserv}{realizes}
+\end{archimate}</code></pre>
+              </div>
+            </details>
           </article>
-          <article class="card">
-            <span class="pill-tag">Application Usage Viewpoint</span>
+
+          <!-- 2. Business Cooperation & Product -->
+          <article class="gallery-card" data-cat="core">
+            <div class="card-meta"><span class="pill-tag">Business Cooperation &amp; Product</span><code>ex-business-coop.tex</code></div>
+            <h3>Home Insurance Product, Contracts &amp; Underwriting</h3>
+            <p>Showcases <code>\Product</code>, <code>\Contract</code>, <code>\Representation</code>, <code>\BusinessEvent</code>, <code>\BusinessInteraction</code>, <code>\BusinessInterface</code>, <code>\BusinessCollaboration</code>, and <code>\Location</code>.</p>
+            <div class="fig-wrap" data-caption="Business Process Cooperation & Product Viewpoint">
+              <img src="ex-business-coop.png" alt="ArchiMate 3.2 Business Cooperation and Product Viewpoint" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \Product[at={(4.4,4.5)}]{prod}{Home Insurance\\Package}
+  \Contract[at={(0,4.5)}]{cont}{Policy\\Contract}
+  \Representation[at={(8.8,4.5)}]{rep}{Signed PDF\\Certificate}
+  \BusinessCollaboration[at={(4.4,0)}]{col}{Underwriting\\Team}
+  \Location[at={(8.8,0)}]{loc}{Rio de Janeiro\\HQ}
+  \ArchiCompose[label pos=n]{prod}{cont}{composes}
+  \ArchiRealize{rep}{cont}{}
+\end{archimate}</code></pre>
+              </div>
+            </details>
+          </article>
+
+          <!-- 3. Application Cooperation -->
+          <article class="gallery-card" data-cat="core">
+            <div class="card-meta"><span class="pill-tag">Application Cooperation</span><code>ex-app-coop.tex</code></div>
+            <h3>Event-Driven Checkout Mesh &amp; Data Access</h3>
+            <p>Combines <code>\ApplicationEvent</code>, <code>\ApplicationProcess</code>, <code>\ApplicationInteraction</code>, <code>\ApplicationCollaboration</code>, <code>\ApplicationFunction</code>, and directional read/write data access.</p>
+            <div class="fig-wrap" data-caption="Application Cooperation Viewpoint">
+              <img src="ex-app-coop.png" alt="ArchiMate 3.2 Application Cooperation Viewpoint" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \ApplicationEvent[at={(0,4.2)}]{aev}{Order\\Submitted}
+  \ApplicationProcess[at={(4.4,4.2)}]{aproc}{Validate\\Order}
+  \ApplicationInteraction[at={(8.8,4.2)}]{aint}{Fraud Check\\Handshake}
+  \DataObject[at={(4.4,-0.2)}]{dobj}{Order Ledger}
+  \ArchiTrigger{aev}{aproc}{}
+  \ArchiFlow[label pos=n]{aproc}{aint}{payload}
+  \ArchiAccessReadWrite[label pos=w]{aproc}{dobj}{R/W}
+\end{archimate}</code></pre>
+              </div>
+            </details>
+          </article>
+
+          <!-- 4. Application Usage -->
+          <article class="gallery-card" data-cat="core">
+            <div class="card-meta"><span class="pill-tag">Application Usage</span><code>ex-app-usage.tex</code></div>
             <h3>Order Processing &amp; Data Realization</h3>
-            <figure style="margin:12px 0 0;"><img src="ex-app-usage.png" alt="ArchiMate 3.2 Application Usage Viewpoint example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+            <p>Illustrates how application services and interfaces support business processes while data objects realize business objects.</p>
+            <div class="fig-wrap" data-caption="Application Usage Viewpoint">
+              <img src="ex-app-usage.png" alt="ArchiMate 3.2 Application Usage Viewpoint" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \BusinessProcess[at={(0,4.2)}]{p1}{Receive Order}
+  \ApplicationService[at={(0,1.8)}]{s1}{Order API}
+  \ApplicationComponent[at={(0,0)}]{c1}{Order Service}
+  \DataObject[at={(4.5,0)}]{d1}{Order Record}
+  \ArchiServing{s1}{p1}{}
+  \ArchiRealize{c1}{s1}{}
+  \ArchiAccess{c1}{d1}{write}
+\end{archimate}</code></pre>
+              </div>
+            </details>
           </article>
-        </div>
-        <div class="cards-2" style="margin-top:24px;">
-          <article class="card">
-            <span class="pill-tag">Motivation · Goal Realization</span>
+
+          <!-- 5. Technology & Infrastructure -->
+          <article class="gallery-card" data-cat="core">
+            <div class="card-meta"><span class="pill-tag">Technology &amp; Infrastructure</span><code>ex-tech-usage.tex</code></div>
+            <h3>Kubernetes Cluster, Fiber Backbone &amp; Failover</h3>
+            <p>Showcases 3D <code>\Device</code> (with monitor icon), <code>\SystemSoftware</code>, <code>\CommunicationNetwork</code>, <code>\Path</code>, <code>\TechnologyInterface</code>, <code>\TechnologyEvent</code>, and <code>\Artifact</code>.</p>
+            <div class="fig-wrap" data-caption="Technology & Infrastructure Viewpoint">
+              <img src="ex-tech-usage.png" alt="ArchiMate 3.2 Technology and Infrastructure Viewpoint" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \Device[at={(0,2.25)}]{dev}{Blade Server\\Cluster}
+  \SystemSoftware[at={(4.4,2.25)}]{sw}{Kubernetes\\Control Plane}
+  \CommunicationNetwork[at={(0,0)}]{net}{Core Fiber\\Backbone}
+  \Path[at={(4.4,0)}]{pth}{Encrypted TLS\\Tunnel}
+  \Artifact[at={(8.8,0)}]{art}{Container\\Image}
+  \ArchiRealize{net}{pth}{}
+  \ArchiServing{pth}{dev}{}
+\end{archimate}</code></pre>
+              </div>
+            </details>
+          </article>
+
+          <!-- 6. Motivation -->
+          <article class="gallery-card" data-cat="motstrat">
+            <div class="card-meta"><span class="pill-tag">Motivation · Goal Realization</span><code>ex-motivation.tex</code></div>
             <h3>Stakeholders, Drivers, Goals &amp; Requirements</h3>
-            <figure style="margin:12px 0 0;"><img src="ex-motivation.png" alt="ArchiMate 3.2 Motivation and Goal Realization Viewpoint example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+            <p>Chamfered lavender elements modeling governance intent, positive/negative influences, principles, requirements, and regulatory constraints.</p>
+            <div class="fig-wrap" data-caption="Motivation & Goal Realization Viewpoint">
+              <img src="ex-motivation.png" alt="ArchiMate 3.2 Motivation and Goal Realization Viewpoint" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \Stakeholder[at={(0,4.2)}]{st}{Board of\\Directors}
+  \Driver[at={(4.2,4.2)}]{dr}{Digital\\Profitability}
+  \Goal[at={(4.2,2.1)}]{gl}{Reduce Cost\\by 25\%}
+  \Requirement[at={(4.2,0)}]{rq}{API-Driven\\Intake}
+  \ArchiAssoc{st}{dr}{}
+  \ArchiInfluence[label pos=e]{dr}{gl}{+}
+  \ArchiRealize{rq}{gl}{}
+\end{archimate}</code></pre>
+              </div>
+            </details>
           </article>
-          <article class="card">
-            <span class="pill-tag">Strategy · Capability &amp; Value Stream</span>
+
+          <!-- 7. Strategy -->
+          <article class="gallery-card" data-cat="motstrat">
+            <div class="card-meta"><span class="pill-tag">Strategy · Capability &amp; Value Stream</span><code>ex-strategy.tex</code></div>
             <h3>Resources, Capabilities, Value Streams &amp; Goals</h3>
-            <figure style="margin:12px 0 0;"><img src="ex-strategy.png" alt="ArchiMate 3.2 Strategy Capability and Value Stream Viewpoint example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+            <p>Coral/peach strategy elements aligning organizational resources and capabilities with end-to-end value streams and courses of action.</p>
+            <div class="fig-wrap" data-caption="Strategy — Capability & Value Stream Viewpoint">
+              <img src="ex-strategy.png" alt="ArchiMate 3.2 Strategy Capability and Value Stream Viewpoint" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \ValueStream[at={(4.4,4.2)}]{vs}{Customer Acquisition\\Value Stream}
+  \Capability[at={(4.4,2.1)}]{cap}{Omnichannel\\Sales}
+  \Resource[at={(0,0)}]{res}{Cloud Data\\Platform}
+  \CourseOfAction[at={(8.8,2.1)}]{coa}{Digital-First\\Growth}
+  \ArchiServing{cap}{vs}{}
+  \ArchiAssign{res}{cap}{}
+\end{archimate}</code></pre>
+              </div>
+            </details>
           </article>
-        </div>
-        <div class="cards-2" style="margin-top:24px;">
-          <article class="card">
-            <span class="pill-tag">Physical Viewpoint</span>
+
+          <!-- 8. Physical -->
+          <article class="gallery-card" data-cat="physmig">
+            <div class="card-meta"><span class="pill-tag">Physical Viewpoint</span><code>ex-physical.tex</code></div>
             <h3>Facilities, Equipment, Materials &amp; Logistics</h3>
-            <figure style="margin:12px 0 0;"><img src="ex-physical.png" alt="ArchiMate 3.2 Physical Viewpoint example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+            <p>3D factory facilities, gear-marked industrial equipment, 3D material cubes, and bidirectional distribution networks.</p>
+            <div class="fig-wrap" data-caption="Physical Viewpoint — Manufacturing & Logistics">
+              <img src="ex-physical.png" alt="ArchiMate 3.2 Physical Viewpoint" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \Facility[at={(0,2.2)}]{fac}{Assembly Plant}
+  \Equipment[at={(4.4,2.2)}]{eq}{Robotic Line}
+  \DistributionNetwork[at={(4.4,0)}]{dn}{Regional Freight}
+  \Material[at={(8.8,2.2)}]{mat}{Finished Units}
+  \ArchiCompose{fac}{eq}{}
+  \ArchiFlow{eq}{mat}{}
+\end{archimate}</code></pre>
+              </div>
+            </details>
           </article>
-          <article class="card">
-            <span class="pill-tag">Implementation &amp; Migration</span>
+
+          <!-- 9. Migration -->
+          <article class="gallery-card" data-cat="physmig">
+            <div class="card-meta"><span class="pill-tag">Implementation &amp; Migration</span><code>ex-migration.tex</code></div>
             <h3>Plateaus, Gaps, Work Packages &amp; AND Junction</h3>
-            <figure style="margin:12px 0 0;"><img src="ex-migration.png" alt="ArchiMate 3.2 Implementation and Migration Viewpoint example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+            <p>3D teal architecture plateaus, dashed gaps, rose work packages, wavy-bottom deliverables, and <code>\ArchiAnd</code> synchronization junctions.</p>
+            <div class="fig-wrap" data-caption="Implementation & Migration Viewpoint">
+              <img src="ex-migration.png" alt="ArchiMate 3.2 Implementation and Migration Viewpoint" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
+            <details class="code-box">
+              <summary>View LaTeX snippet</summary>
+              <div class="code-wrap">
+                <button class="copy-btn" data-copied="Copied!">Copy</button>
+                <pre><code>\begin{archimate}
+  \Plateau[at={(0,2.6)}]{p0}{Baseline\\Architecture}
+  \Gap[at={(4.4,2.6)}]{g1}{Legacy ERP Gap}
+  \Plateau[at={(8.8,2.6)}]{p1}{Target Cloud\\Architecture}
+  \WorkPackage[at={(2.2,0)}]{wp1}{Data Migration}
+  \ArchiAnd[at={(4.4,1.3)}]{j1}
+  \ArchiTrigger{wp1}{j1}{}
+  \ArchiRealize{j1}{p1}{}
+\end{archimate}</code></pre>
+              </div>
+            </details>
+          </article>
+
+          <!-- 10. Complete 60-element Catalog -->
+          <article class="gallery-card wide" data-cat="catalog">
+            <div class="card-meta"><span class="pill-tag">Complete Visual Reference</span><code>ex-catalog.tex</code></div>
+            <h3>All 60 ArchiMate 3.2 Elements in One Sheet</h3>
+            <p>Visual verification of every single element across Motivation (10), Strategy (4) &amp; Location, Business (13), Application (9), Technology (13) &amp; Physical (4), and Implementation &amp; Migration (5).</p>
+            <div class="fig-wrap" data-caption="Complete ArchiMate 3.2 Visual Catalog (All 60 Elements)">
+              <img src="ex-catalog.png" alt="Complete ArchiMate 3.2 visual catalog of all 60 elements" loading="lazy">
+              <span class="zoom-hint">Click to zoom</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="alt" id="roadmap">
+    <section class="alt" id="relationships">
       <div class="wrap">
-        <h2 class="sec-title">Sequential Roadmap (v0.1.0 → v1.0.0)</h2>
-        <p class="sec-sub">Incremental coverage of all Open Group ArchiMate 3.2 viewpoints, documented in full in the package manual.</p>
-        <div class="cards-3">
-          <article class="card">
-            <span class="pill-tag">v0.1 – v0.3 · Done</span>
-            <h3>Core, Motivation &amp; Strategy</h3>
-            <p><strong>v0.1–v0.3 (live):</strong> Core 3 layers, Motivation layer (chamfered corners, Influence), and Strategy layer (Resources, Capabilities, Value Streams, Courses of Action).</p>
-          </article>
-          <article class="card">
-            <span class="pill-tag">v0.4 – v0.5 · Done</span>
-            <h3>Physical, Migration &amp; Junctions</h3>
-            <p><strong>v0.4–v0.5 (live):</strong> Physical layer, Implementation &amp; Migration layer (Work Package, Deliverable, Plateau, Gap), and AND/OR junctions. <strong>Next (v0.6–0.7):</strong> Cooperation &amp; Technology Usage views.</p>
-          </article>
-          <article class="card">
-            <span class="pill-tag">v0.8 – v1.0</span>
-            <h3>Exchange &amp; Stable Release</h3>
-            <p><strong>v0.8:</strong> Open Group Model Exchange XML importer. <strong>v0.9:</strong> Full pdfLaTeX/LuaLaTeX test matrix &amp; API freeze. <strong>v1.0:</strong> Complete ArchiMate 3.2 release.</p>
-          </article>
+        <h2 class="sec-title">All 11 Normative Relationships (plus Directional Variants)</h2>
+        <p class="sec-sub">Every relationship macro uses the uniform syntax <code>\ArchiRel[keys]{from}{to}{label}</code> and supports all <code>modeltex-base</code> routing keys (<code>route=</code>, <code>bend=</code>, <code>label pos=</code>, <code>label at=</code>, anchor syntax <code>node.north</code>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Relationship</th>
+                <th>Macro(s)</th>
+                <th>Normative Notation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Structural</td><td>Composition</td><td><code>\ArchiCompose</code></td><td>Solid line with filled diamond at source</td></tr>
+              <tr><td>Structural</td><td>Aggregation</td><td><code>\ArchiAggregate</code></td><td>Solid line with hollow diamond at source</td></tr>
+              <tr><td>Structural</td><td>Assignment</td><td><code>\ArchiAssign</code></td><td>Solid line from filled circle to filled arrowhead</td></tr>
+              <tr><td>Structural</td><td>Realization</td><td><code>\ArchiRealize</code></td><td>Dashed line with hollow triangle arrowhead</td></tr>
+              <tr><td>Dependency</td><td>Serving</td><td><code>\ArchiServing</code></td><td>Solid line with open V arrowhead</td></tr>
+              <tr><td>Dependency</td><td>Access</td><td><code>\ArchiAccess</code>, <code>\ArchiAccessRead</code>, <code>\ArchiAccessReadWrite</code>, <code>\ArchiAccessNone</code></td><td>Dotted line (write, read, read/write, or unspecified)</td></tr>
+              <tr><td>Dependency</td><td>Influence</td><td><code>\ArchiInfluence</code></td><td>Dashed line with open V arrowhead (optional <code>+</code>/<code>-</code> label)</td></tr>
+              <tr><td>Dynamic</td><td>Triggering</td><td><code>\ArchiTrigger</code></td><td>Solid line with filled arrowhead</td></tr>
+              <tr><td>Dynamic</td><td>Flow</td><td><code>\ArchiFlow</code></td><td>Dashed line with filled arrowhead</td></tr>
+              <tr><td>Other</td><td>Specialization</td><td><code>\ArchiSpecialize</code></td><td>Solid line with hollow triangle arrowhead</td></tr>
+              <tr><td>Other</td><td>Association</td><td><code>\ArchiAssoc</code>, <code>\ArchiAssocDirected</code></td><td>Plain solid line (or half-open barb for directed association)</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <section id="install">
       <div class="wrap">
-        <h2 class="sec-title">Install &amp; source</h2>
-        <p class="sec-sub">Everything comes from one literate source, <code>modeltex-archimate.dtx</code>. Run <code>latex modeltex-archimate.ins</code> to generate <code>modeltex-archimate.sty</code>, and <code>lualatex modeltex-archimate.dtx</code> to typeset the manual. Requires <code>modeltex-base</code>. License: LPPL 1.3c.</p>
-        <pre><code>latex modeltex-archimate.ins
+        <h2 class="sec-title">Quick Start &amp; Installation</h2>
+        <p class="sec-sub">Everything is generated from one heavily commented literate source, <code>modeltex-archimate.dtx</code>. Requires <code>modeltex-base</code>. Distributed under LPPL 1.3c.</p>
+        <div class="cards-2">
+          <div class="card">
+            <h3>1. Build from <code>.dtx</code></h3>
+            <p>Extract <code>modeltex-archimate.sty</code> and typeset the complete PDF manual (works with both LuaLaTeX and pdfLaTeX):</p>
+            <div class="code-wrap">
+              <button class="copy-btn" data-copied="Copied!">Copy</button>
+              <pre><code>latex modeltex-archimate.ins
+lualatex modeltex-archimate.dtx
 lualatex modeltex-archimate.dtx</code></pre>
+            </div>
+          </div>
+          <div class="card">
+            <h3>2. Minimal LaTeX Document</h3>
+            <p>Load <code>modeltex-archimate</code> and write declarative diagrams directly inside <code>\begin{archimate}...\end{archimate}</code>:</p>
+            <div class="code-wrap">
+              <button class="copy-btn" data-copied="Copied!">Copy</button>
+              <pre><code>\documentclass[tikz,border=6pt]{standalone}
+\usepackage{modeltex-archimate}
+\begin{document}
+\begin{archimate}
+  \BusinessProcess[at={(0,2.2)}]{p}{Handle Claim}
+  \ApplicationService[at={(0,0)}]{s}{Claim API}
+  \ArchiServing[label pos=e]{s}{p}{serves}
+\end{archimate}
+\end{document}</code></pre>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Diagram preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-cap" id="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script src="site.js" defer></script>
   <script src="https://xexeo.github.io/assets/header.js" defer></script>
   <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
   <script src="https://xexeo.github.io/assets/footer.js" defer></script>

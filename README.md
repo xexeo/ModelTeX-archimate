@@ -1,33 +1,32 @@
-![modeltex-archimate logo](logo.png)
+# modeltex-archimate
 
-# modeltex-archimate — ArchiMate 3.2 Diagrams with TikZ
+**Complete Open Group ArchiMate 3.2 Enterprise Architecture diagrams in LaTeX and TikZ**, built on [`modeltex-base`](https://github.com/xexeo/ModelTeX-base).
 
-Open Group ArchiMate 3.2 enterprise architecture diagrams for LaTeX and TikZ, built on [modeltex-base](https://github.com/xexeo/ModelTeX-base).
+- **Version:** `1.0.0` (Complete ArchiMate 3.2 Specification)
+- **Author:** Geraldo Xexéo (Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro)
+- **Website & Live Gallery:** [xexeo.github.io/ModelTeX-archimate](https://xexeo.github.io/ModelTeX-archimate/) ([Português](https://xexeo.github.io/ModelTeX-archimate/pt/))
+- **Manual (PDF):** [`docs/manual.pdf`](docs/manual.pdf)
+- **License:** LPPL 1.3c
 
-Status: **v0.5.0** — All 7 ArchiMate 3.2 layers (Business, Application, Technology, Motivation, Strategy, Physical, and Implementation & Migration), normative corner icons, 3D nodes & plateaus, `\ArchiAnd`/`\ArchiOr` junctions, automatic background layer/group containers (`\ArchiLayer`, `\ArchiGroup`), 11 typed ArchiMate relationships, and 6 verified viewpoints (**Layered**, **Application Usage**, **Goal & Requirements Realization**, **Capability & Value Stream**, **Physical**, and **Implementation & Migration**).
+## Highlights (v1.0.0)
 
-Web site: https://xexeo.github.io/ModelTeX-archimate/
+- **All 60 ArchiMate 3.2 elements** across all 7 layers:
+  - **Motivation (10):** `\Stakeholder`, `\Driver`, `\Assessment`, `\Goal`, `\Outcome`, `\Principle`, `\Requirement`, `\Constraint`, `\Meaning` (cloud), `\ArchiValue` (ellipse)
+  - **Strategy (4):** `\Resource`, `\Capability`, `\ValueStream`, `\CourseOfAction`
+  - **Business (13):** `\BusinessActor`, `\BusinessRole`, `\BusinessCollaboration`, `\BusinessInterface`, `\BusinessProcess`, `\BusinessFunction`, `\BusinessInteraction`, `\BusinessEvent`, `\BusinessService`, `\BusinessObject`, `\Contract`, `\Representation`, `\Product`
+  - **Application (9):** `\ApplicationComponent`, `\ApplicationCollaboration`, `\ApplicationInterface`, `\ApplicationFunction`, `\ApplicationInteraction`, `\ApplicationProcess`, `\ApplicationEvent`, `\ApplicationService`, `\DataObject`
+  - **Technology (13):** `\TechnologyNode` (`\ArchiNode`), `\Device`, `\SystemSoftware`, `\TechnologyCollaboration`, `\TechnologyInterface`, `\Path`, `\CommunicationNetwork`, `\TechnologyFunction`, `\TechnologyProcess`, `\TechnologyInteraction`, `\TechnologyEvent`, `\TechnologyService`, `\Artifact`
+  - **Physical (4):** `\Equipment`, `\Facility`, `\DistributionNetwork`, `\Material`
+  - **Implementation & Migration (5):** `\WorkPackage`, `\Deliverable`, `\ImplementationEvent`, `\Plateau`, `\Gap`
+  - **Composite, Containers & Junctions:** `\Location`, `\ArchiLayer`, `\ArchiGroup` (`\Grouping`), `\ArchiAnd`, `\ArchiOr`
+- **All 11 normative relationships** (plus directional Access variants and Directed Association): `\ArchiCompose`, `\ArchiAggregate`, `\ArchiAssign`, `\ArchiRealize`, `\ArchiServing`, `\ArchiAccess`, `\ArchiAccessRead`, `\ArchiAccessReadWrite`, `\ArchiAccessNone`, `\ArchiInfluence`, `\ArchiTrigger`, `\ArchiFlow`, `\ArchiSpecialize`, `\ArchiAssoc`, `\ArchiAssocDirected`.
+- **Single literate source:** `modeltex-archimate.dtx` generates both `modeltex-archimate.sty` and the full manual with rendered visual catalogs and viewpoints.
+- **Verified on both pdfLaTeX and LuaLaTeX** across all 10 standalone examples in `examples/`.
 
-## Sequential Roadmap to v1.0.0
-
-- **0.1.0 (done):** Core 3 layers (Business, Application, Technology), corner icons, 3D Technology Node, `\ArchiLayer` / `\ArchiGroup`, 10 relationships, **Layered** & **Application Usage** viewpoints.
-- **0.2.0 (done):** Motivation Layer (Stakeholder, Driver, Assessment, Goal, Outcome, Principle, Requirement, Constraint, Value), `\ArchiInfluence`, & **Goal/Requirements Realization** viewpoint.
-- **0.3.0 (done):** Strategy Layer (Resource, Capability, Value Stream, Course of Action) & **Capability & Value Stream** viewpoint.
-- **0.4.0 (done):** Physical Layer (Equipment, Facility, Distribution Network, Material) & **Physical** viewpoint.
-- **0.5.0 (current):** Implementation & Migration Layer (Work Package, Deliverable, Implementation Event, Plateau, Gap), `\ArchiAnd`/`\ArchiOr` junctions, & **Migration** viewpoint.
-- **0.6.0:** Detailed Business & Application viewpoints (Organization, Process Cooperation, Application Cooperation, Information Structure).
-- **0.7.0:** Technology viewpoints & AND/OR junctions.
-- **0.8.0:** Open Group ArchiMate Model Exchange XML importer.
-- **0.9.0:** Full pdfLaTeX/LuaLaTeX test matrix & API freeze.
-- **1.0.0:** Complete ArchiMate 3.2 viewpoint coverage.
-
-## Source & Build
-
-Everything comes from one heavily commented literate source, `modeltex-archimate.dtx`:
+## Build from Source
 
 ```bash
 latex modeltex-archimate.ins
 lualatex modeltex-archimate.dtx
+lualatex modeltex-archimate.dtx
 ```
-
-License: LPPL 1.3c. Author: Geraldo Xexéo (Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro).
