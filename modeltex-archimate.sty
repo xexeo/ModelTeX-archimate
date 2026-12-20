@@ -6,16 +6,16 @@
 %%
 %% modeltex-archimate.dtx  (with options: `package')
 %% 
-%% modeltex-archimate -- ArchiMate diagrams with TikZ
+%% modeltex-archimate -- Complete ArchiMate 3.2 diagrams with TikZ over OMG DD 1.1 (modeltex-base)
 %% Copyright (C) 2026 Geraldo Xexéo
 %% Distributed under the LaTeX Project Public License, version 1.3c or later.
 %% GENERATED FILE: do not edit; change modeltex-archimate.dtx instead.
 %% 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-archimate}[2026/12/20 v1.0.0 Complete ArchiMate 3.2 diagrams with TikZ]
-\RequirePackage{modeltex-base}
-\usetikzlibrary{fit,backgrounds,shapes.misc,shapes.geometric,shapes.symbols}
-\modeltexDefaultRoute{straight}
+\ProvidesPackage{modeltex-archimate}[2026/12/20 v1.1.0 ArchiMate 3.2 diagrams over OMG DD 1.1]
+\RequirePackage{modeltex-base}[2026/12/20]
+\usetikzlibrary{shapes.misc,shapes.geometric,shapes.symbols}
+
 \definecolor{archiBusinessFill}{HTML}{FFF9C4}
 \definecolor{archiBusinessDraw}{HTML}{9E8A22}
 \definecolor{archiBusinessBand}{HTML}{FFFDE7}
@@ -41,7 +41,6 @@
 \definecolor{archiGroupFill}{HTML}{F8FAFC}
 \definecolor{archiGroupDraw}{HTML}{64748B}
 \tikzset{
-  % Base geometry shared by all ArchiMate elements
   archi base/.style={
     modeltex node,
     minimum width=3.15cm,
@@ -52,7 +51,6 @@
     align=center,
     font=\small
   },
-  % --- Shared / parameterized corner icon helpers ---
   archi icon actor/.style={
     path picture={
       \draw[line width=0.55pt,archiBusinessDraw]
@@ -150,7 +148,6 @@
         (path picture bounding box.north) -- ([yshift=-2.5mm]path picture bounding box.north);
     }
   },
-  % --- Application & Technology specific corner icons ---
   archi icon component/.style={
     path picture={
       \draw[sharp corners,line width=0.55pt,archiAppDraw,fill=archiAppFill]
@@ -203,7 +200,6 @@
         ([xshift=-3.2mm,yshift=-1.7mm]path picture bounding box.north east) -- ++(0,-1.1mm) -- ++(1.1mm,0);
     }
   },
-  % --- Motivation Layer corner icons ---
   archi icon driver/.style={
     path picture={
       \draw[line width=0.55pt,archiMotDraw]
@@ -265,7 +261,6 @@
         ([xshift=-6.2mm,yshift=-4.8mm]path picture bounding box.north east) -- ++(3.8mm,2.6mm);
     }
   },
-  % --- Strategy Layer corner icons ---
   archi icon resource/.style={
     path picture={
       \draw[sharp corners,line width=0.55pt,archiStratDraw]
@@ -300,7 +295,6 @@
         ([xshift=-4.0mm,yshift=-3.6mm]path picture bounding box.north east);
     }
   },
-  % --- Physical Layer corner icons ---
   archi icon equipment/.style={
     path picture={
       \draw[line width=0.55pt,archiTechDraw]
@@ -333,7 +327,6 @@
         ([xshift=-3.4mm,yshift=-4.9mm]path picture bounding box.north east) -- ++(1.0mm,0.9mm) -- ++(0,2.0mm);
     }
   },
-  % --- Implementation, Migration & Composite corner icons ---
   archi icon plateau/.style={
     path picture={
       \draw[sharp corners,line width=0.55pt,archiPlatDraw]
@@ -361,7 +354,6 @@
         ([xshift=-3.0mm,yshift=-3.5mm]path picture bounding box.north east);
     }
   },
-  % --- 3D isometric bevels for Technology Node, Device, Equipment, Facility, Plateau ---
   archi 3d box/.style={
     append after command={
       \pgfextra{
@@ -392,7 +384,6 @@
   }
 }
 \tikzset{
-  % Business Layer (13 elements)
   archi business actor/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon actor},
   archi business role/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon role=archiBusinessDraw},
   archi business collaboration/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon collab=archiBusinessDraw},
@@ -407,7 +398,6 @@
   archi representation/.style={archi base,tape,tape bend top=none,tape bend bottom=in and out,tape bend height=4pt,
     draw=archiBusinessDraw,fill=archiBusinessFill,minimum height=1.28cm},
   archi product/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi product bar},
-  % Application Layer (9 elements)
   archi application component/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon component},
   archi application collaboration/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon collab=archiAppDraw},
   archi application interface/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon interface=archiAppDraw},
@@ -417,7 +407,6 @@
   archi application event/.style={archi base,draw=archiAppDraw,fill=archiAppFill,rounded corners=6pt,archi icon event=archiAppDraw},
   archi application service/.style={archi base,draw=archiAppDraw,fill=archiAppFill,rounded corners=13pt,archi icon service=archiAppDraw},
   archi data object/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi passive bar=archiAppDraw},
-  % Technology Layer (13 elements)
   archi technology node/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box},
   archi device/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box,archi icon device},
   archi system software/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon software},
@@ -431,7 +420,6 @@
   archi technology event/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=6pt,archi icon event=archiTechDraw},
   archi technology service/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=13pt,archi icon service=archiTechDraw},
   archi artifact/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon artifact},
-  % Motivation Layer (10 elements)
   archi mot base/.style={archi base,chamfered rectangle,chamfered rectangle xsep=5pt,chamfered rectangle ysep=5pt,
     draw=archiMotDraw,fill=archiMotFill},
   archi stakeholder/.style={archi mot base,archi icon role=archiMotDraw},
@@ -446,29 +434,23 @@
     inner xsep=1pt,inner ysep=1pt,minimum width=2.4cm,minimum height=0.88cm,text width=1.9cm,
     draw=archiMotDraw,fill=archiMotFill},
   archi value/.style={archi base,ellipse,draw=archiMotDraw,fill=archiMotFill,minimum height=1.15cm},
-  % Strategy Layer (4 elements)
   archi resource/.style={archi base,draw=archiStratDraw,fill=archiStratFill,archi icon resource},
   archi capability/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon capability},
   archi value stream/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon valuestream},
   archi course of action/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon course},
-  % Physical Layer (4 elements)
   archi equipment/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box,archi icon equipment},
   archi facility/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box,archi icon facility},
   archi distribution network/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon distnet},
   archi material/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon material},
-  % Implementation & Migration Layer (5 elements)
   archi work package/.style={archi base,draw=archiImplDraw,fill=archiImplFill,rounded corners=6pt},
   archi deliverable/.style={archi base,tape,tape bend top=none,tape bend bottom=in and out,tape bend height=4pt,
     draw=archiImplDraw,fill=archiImplFill,minimum height=1.28cm},
   archi implementation event/.style={archi base,draw=archiImplDraw,fill=archiImplFill,rounded corners=6pt,archi icon event=archiImplDraw},
   archi plateau/.style={archi base,draw=archiPlatDraw,fill=archiPlatFill,archi 3d plateau,archi icon plateau},
   archi gap/.style={archi base,draw=archiPlatDraw,fill=archiPlatFill,dashed,rounded corners=8pt,archi icon gap},
-  % Composite / Other & Junctions
   archi location/.style={archi base,draw=archiLocDraw,fill=archiLocFill,archi icon location},
   archi and/.style={draw=black,fill=black,circle,minimum size=2.6mm,inner sep=0pt},
-  archi or/.style={draw=black,fill=white,circle,minimum size=2.8mm,inner sep=0pt,line width=0.7pt}
-}
-\tikzset{
+  archi or/.style={draw=black,fill=white,circle,minimum size=2.8mm,inner sep=0pt,line width=0.7pt},
   archi serving/.style={arrows={-{Straight Barb[length=2.4mm,width=2.2mm]}}},
   archi realize/.style={dashed,arrows={-{Triangle[open,length=2.5mm,width=2.3mm,fill=white]}}},
   archi assign/.style={arrows={{Circle[length=1.6mm,fill=black]}-{Stealth[length=2.2mm]}}},
@@ -485,77 +467,95 @@
   archi assoc/.style={arrows={-}},
   archi assoc directed/.style={arrows={-{Straight Barb[left,length=2.5mm,width=2.4mm]}}}
 }
-\newenvironment{archimate}[1][]{\begin{modeltexpicture}[#1]}{\end{modeltexpicture}}
+\ModelTeXDeclareDiagramKind{archimate/layered}{}
+\NewDocumentEnvironment{archimate}{O{}}
+  {\begin{modeltexdiagram}[kind=archimate/layered,#1]}
+  {\end{modeltexdiagram}}
 
-\newcommand\BusinessActor[3][]{\modeltexMake{archi business actor}{#1}{#2}{#3}}
-\newcommand\BusinessRole[3][]{\modeltexMake{archi business role}{#1}{#2}{#3}}
-\newcommand\BusinessCollaboration[3][]{\modeltexMake{archi business collaboration}{#1}{#2}{#3}}
-\newcommand\BusinessInterface[3][]{\modeltexMake{archi business interface}{#1}{#2}{#3}}
-\newcommand\BusinessProcess[3][]{\modeltexMake{archi business process}{#1}{#2}{#3}}
-\newcommand\BusinessFunction[3][]{\modeltexMake{archi business function}{#1}{#2}{#3}}
-\newcommand\BusinessInteraction[3][]{\modeltexMake{archi business interaction}{#1}{#2}{#3}}
-\newcommand\BusinessEvent[3][]{\modeltexMake{archi business event}{#1}{#2}{#3}}
-\newcommand\BusinessService[3][]{\modeltexMake{archi business service}{#1}{#2}{#3}}
-\newcommand\BusinessObject[3][]{\modeltexMake{archi business object}{#1}{#2}{#3}}
-\newcommand\Contract[3][]{\modeltexMake{archi contract}{#1}{#2}{#3}}
-\newcommand\Representation[3][]{\modeltexMake{archi representation}{#1}{#2}{#3}}
-\newcommand\Product[3][]{\modeltexMake{archi product}{#1}{#2}{#3}}
+\ModelTeXDefineShapeCommand\BusinessActor{archimate/business-actor}{archi business actor}
+\ModelTeXDefineShapeCommand\BusinessRole{archimate/business-role}{archi business role}
+\ModelTeXDefineShapeCommand\BusinessCollaboration{archimate/business-collaboration}{archi business collaboration}
+\ModelTeXDefineShapeCommand\BusinessInterface{archimate/business-interface}{archi business interface}
+\ModelTeXDefineShapeCommand\BusinessProcess{archimate/business-process}{archi business process}
+\ModelTeXDefineShapeCommand\BusinessFunction{archimate/business-function}{archi business function}
+\ModelTeXDefineShapeCommand\BusinessInteraction{archimate/business-interaction}{archi business interaction}
+\ModelTeXDefineShapeCommand\BusinessEvent{archimate/business-event}{archi business event}
+\ModelTeXDefineShapeCommand\BusinessService{archimate/business-service}{archi business service}
+\ModelTeXDefineShapeCommand\BusinessObject{archimate/business-object}{archi business object}
+\ModelTeXDefineShapeCommand\Contract{archimate/contract}{archi contract}
+\ModelTeXDefineShapeCommand\Representation{archimate/representation}{archi representation}
+\ModelTeXDefineShapeCommand\Product{archimate/product}{archi product}
 
-\newcommand\ApplicationComponent[3][]{\modeltexMake{archi application component}{#1}{#2}{#3}}
-\newcommand\ApplicationCollaboration[3][]{\modeltexMake{archi application collaboration}{#1}{#2}{#3}}
-\newcommand\ApplicationInterface[3][]{\modeltexMake{archi application interface}{#1}{#2}{#3}}
-\newcommand\ApplicationFunction[3][]{\modeltexMake{archi application function}{#1}{#2}{#3}}
-\newcommand\ApplicationInteraction[3][]{\modeltexMake{archi application interaction}{#1}{#2}{#3}}
-\newcommand\ApplicationProcess[3][]{\modeltexMake{archi application process}{#1}{#2}{#3}}
-\newcommand\ApplicationEvent[3][]{\modeltexMake{archi application event}{#1}{#2}{#3}}
-\newcommand\ApplicationService[3][]{\modeltexMake{archi application service}{#1}{#2}{#3}}
-\newcommand\DataObject[3][]{\modeltexMake{archi data object}{#1}{#2}{#3}}
+\ModelTeXDefineShapeCommand\ApplicationComponent{archimate/application-component}{archi application component}
+\ModelTeXDefineShapeCommand\ApplicationCollaboration{archimate/application-collaboration}{archi application collaboration}
+\ModelTeXDefineShapeCommand\ApplicationInterface{archimate/application-interface}{archi application interface}
+\ModelTeXDefineShapeCommand\ApplicationFunction{archimate/application-function}{archi application function}
+\ModelTeXDefineShapeCommand\ApplicationInteraction{archimate/application-interaction}{archi application interaction}
+\ModelTeXDefineShapeCommand\ApplicationProcess{archimate/application-process}{archi application process}
+\ModelTeXDefineShapeCommand\ApplicationEvent{archimate/application-event}{archi application event}
+\ModelTeXDefineShapeCommand\ApplicationService{archimate/application-service}{archi application service}
+\ModelTeXDefineShapeCommand\DataObject{archimate/data-object}{archi data object}
 
-\newcommand\TechnologyNode[3][]{\modeltexMake{archi technology node}{#1}{#2}{#3}}
-\newcommand\ArchiNode[3][]{\modeltexMake{archi technology node}{#1}{#2}{#3}}
-\newcommand\Device[3][]{\modeltexMake{archi device}{#1}{#2}{#3}}
-\newcommand\SystemSoftware[3][]{\modeltexMake{archi system software}{#1}{#2}{#3}}
-\newcommand\TechnologyCollaboration[3][]{\modeltexMake{archi technology collaboration}{#1}{#2}{#3}}
-\newcommand\TechnologyInterface[3][]{\modeltexMake{archi technology interface}{#1}{#2}{#3}}
-\newcommand\Path[3][]{\modeltexMake{archi path}{#1}{#2}{#3}}
-\newcommand\CommunicationNetwork[3][]{\modeltexMake{archi communication network}{#1}{#2}{#3}}
-\newcommand\TechnologyFunction[3][]{\modeltexMake{archi technology function}{#1}{#2}{#3}}
-\newcommand\TechnologyProcess[3][]{\modeltexMake{archi technology process}{#1}{#2}{#3}}
-\newcommand\TechnologyInteraction[3][]{\modeltexMake{archi technology interaction}{#1}{#2}{#3}}
-\newcommand\TechnologyEvent[3][]{\modeltexMake{archi technology event}{#1}{#2}{#3}}
-\newcommand\TechnologyService[3][]{\modeltexMake{archi technology service}{#1}{#2}{#3}}
-\newcommand\Artifact[3][]{\modeltexMake{archi artifact}{#1}{#2}{#3}}
+\ModelTeXDefineShapeCommand\TechnologyNode{archimate/technology-node}{archi technology node}
+\NewDocumentCommand\ArchiNode{O{} m +m}{\TechnologyNode[#1]{#2}{#3}}
+\ModelTeXDefineShapeCommand\Device{archimate/device}{archi device}
+\ModelTeXDefineShapeCommand\SystemSoftware{archimate/system-software}{archi system software}
+\ModelTeXDefineShapeCommand\TechnologyCollaboration{archimate/technology-collaboration}{archi technology collaboration}
+\ModelTeXDefineShapeCommand\TechnologyInterface{archimate/technology-interface}{archi technology interface}
+\ModelTeXDefineShapeCommand\Path{archimate/path}{archi path}
+\ModelTeXDefineShapeCommand\CommunicationNetwork{archimate/communication-network}{archi communication network}
+\ModelTeXDefineShapeCommand\TechnologyFunction{archimate/technology-function}{archi technology function}
+\ModelTeXDefineShapeCommand\TechnologyProcess{archimate/technology-process}{archi technology process}
+\ModelTeXDefineShapeCommand\TechnologyInteraction{archimate/technology-interaction}{archi technology interaction}
+\ModelTeXDefineShapeCommand\TechnologyEvent{archimate/technology-event}{archi technology event}
+\ModelTeXDefineShapeCommand\TechnologyService{archimate/technology-service}{archi technology service}
+\ModelTeXDefineShapeCommand\Artifact{archimate/artifact}{archi artifact}
 
-\newcommand\Stakeholder[3][]{\modeltexMake{archi stakeholder}{#1}{#2}{#3}}
-\newcommand\Driver[3][]{\modeltexMake{archi driver}{#1}{#2}{#3}}
-\newcommand\Assessment[3][]{\modeltexMake{archi assessment}{#1}{#2}{#3}}
-\newcommand\Goal[3][]{\modeltexMake{archi goal}{#1}{#2}{#3}}
-\newcommand\Outcome[3][]{\modeltexMake{archi outcome}{#1}{#2}{#3}}
-\newcommand\Principle[3][]{\modeltexMake{archi principle}{#1}{#2}{#3}}
-\newcommand\Requirement[3][]{\modeltexMake{archi requirement}{#1}{#2}{#3}}
-\newcommand\Constraint[3][]{\modeltexMake{archi constraint}{#1}{#2}{#3}}
-\newcommand\Meaning[3][]{\modeltexMake{archi meaning}{#1}{#2}{#3}}
-\newcommand\ArchiValue[3][]{\modeltexMake{archi value}{#1}{#2}{#3}}
+\ModelTeXDefineShapeCommand\Stakeholder{archimate/stakeholder}{archi stakeholder}
+\ModelTeXDefineShapeCommand\Driver{archimate/driver}{archi driver}
+\ModelTeXDefineShapeCommand\Assessment{archimate/assessment}{archi assessment}
+\ModelTeXDefineShapeCommand\Goal{archimate/goal}{archi goal}
+\ModelTeXDefineShapeCommand\Outcome{archimate/outcome}{archi outcome}
+\ModelTeXDefineShapeCommand\Principle{archimate/principle}{archi principle}
+\ModelTeXDefineShapeCommand\Requirement{archimate/requirement}{archi requirement}
+\ModelTeXDefineShapeCommand\Constraint{archimate/constraint}{archi constraint}
+\ModelTeXDefineShapeCommand\Meaning{archimate/meaning}{archi meaning}
+\ModelTeXDefineShapeCommand\ArchiValue{archimate/value}{archi value}
 
-\newcommand\Resource[3][]{\modeltexMake{archi resource}{#1}{#2}{#3}}
-\newcommand\Capability[3][]{\modeltexMake{archi capability}{#1}{#2}{#3}}
-\newcommand\ValueStream[3][]{\modeltexMake{archi value stream}{#1}{#2}{#3}}
-\newcommand\CourseOfAction[3][]{\modeltexMake{archi course of action}{#1}{#2}{#3}}
+\ModelTeXDefineShapeCommand\Resource{archimate/resource}{archi resource}
+\ModelTeXDefineShapeCommand\Capability{archimate/capability}{archi capability}
+\ModelTeXDefineShapeCommand\ValueStream{archimate/value-stream}{archi value stream}
+\ModelTeXDefineShapeCommand\CourseOfAction{archimate/course-of-action}{archi course of action}
+\ModelTeXDefineShapeCommand\Equipment{archimate/equipment}{archi equipment}
+\ModelTeXDefineShapeCommand\Facility{archimate/facility}{archi facility}
+\ModelTeXDefineShapeCommand\DistributionNetwork{archimate/distribution-network}{archi distribution network}
+\ModelTeXDefineShapeCommand\Material{archimate/material}{archi material}
+\ModelTeXDefineShapeCommand\WorkPackage{archimate/work-package}{archi work package}
+\ModelTeXDefineShapeCommand\Deliverable{archimate/deliverable}{archi deliverable}
+\ModelTeXDefineShapeCommand\ImplementationEvent{archimate/implementation-event}{archi implementation event}
+\ModelTeXDefineShapeCommand\Plateau{archimate/plateau}{archi plateau}
+\ModelTeXDefineShapeCommand\Gap{archimate/gap}{archi gap}
+\ModelTeXDefineShapeCommand\Location{archimate/location}{archi location}
+\NewDocumentCommand\ArchiAnd{O{} m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\ArchiAnd[#1]{#2}}}{\modeltexMake{archi and}{#1}{#2}{}}}
+\NewDocumentCommand\ArchiOr{O{} m}{%
+  \ModelTeXIfCollectingTF{\ModelTeXStageNode{#2}{\ArchiOr[#1]{#2}}}{\modeltexMake{archi or}{#1}{#2}{}}}
 
-\newcommand\Equipment[3][]{\modeltexMake{archi equipment}{#1}{#2}{#3}}
-\newcommand\Facility[3][]{\modeltexMake{archi facility}{#1}{#2}{#3}}
-\newcommand\DistributionNetwork[3][]{\modeltexMake{archi distribution network}{#1}{#2}{#3}}
-\newcommand\Material[3][]{\modeltexMake{archi material}{#1}{#2}{#3}}
-
-\newcommand\WorkPackage[3][]{\modeltexMake{archi work package}{#1}{#2}{#3}}
-\newcommand\Deliverable[3][]{\modeltexMake{archi deliverable}{#1}{#2}{#3}}
-\newcommand\ImplementationEvent[3][]{\modeltexMake{archi implementation event}{#1}{#2}{#3}}
-\newcommand\Plateau[3][]{\modeltexMake{archi plateau}{#1}{#2}{#3}}
-\newcommand\Gap[3][]{\modeltexMake{archi gap}{#1}{#2}{#3}}
-
-\newcommand\Location[3][]{\modeltexMake{archi location}{#1}{#2}{#3}}
-\newcommand\ArchiAnd[2][]{\modeltexMake{archi and}{#1}{#2}{}}
-\newcommand\ArchiOr[2][]{\modeltexMake{archi or}{#1}{#2}{}}
+\ModelTeXDefineConnectorCommand\ArchiServing{archimate/serving}{archi serving}
+\ModelTeXDefineConnectorCommand\ArchiRealize{archimate/realize}{archi realize}
+\ModelTeXDefineConnectorCommand\ArchiAssign{archimate/assign}{archi assign}
+\ModelTeXDefineConnectorCommand\ArchiTrigger{archimate/trigger}{archi trigger}
+\ModelTeXDefineConnectorCommand\ArchiFlow{archimate/flow}{archi flow}
+\ModelTeXDefineConnectorCommand\ArchiAccess{archimate/access}{archi access}
+\ModelTeXDefineConnectorCommand\ArchiAccessRead{archimate/access-read}{archi access read}
+\ModelTeXDefineConnectorCommand\ArchiAccessReadWrite{archimate/access-rw}{archi access rw}
+\ModelTeXDefineConnectorCommand\ArchiAccessNone{archimate/access-none}{archi access none}
+\ModelTeXDefineConnectorCommand\ArchiCompose{archimate/compose}{archi compose}
+\ModelTeXDefineConnectorCommand\ArchiAggregate{archimate/aggregate}{archi aggregate}
+\ModelTeXDefineConnectorCommand\ArchiSpecialize{archimate/specialize}{archi specialize}
+\ModelTeXDefineConnectorCommand\ArchiInfluence{archimate/influence}{archi influence}
+\ModelTeXDefineConnectorCommand\ArchiAssoc{archimate/assoc}{archi assoc}
+\ModelTeXDefineConnectorCommand\ArchiAssocDirected{archimate/assoc-directed}{archi assoc directed}
 \def\archi@lay@kind{neutral}
 \def\archi@lay@pad{10pt}
 \def\archi@lay@top{22pt}
@@ -594,73 +594,33 @@
     \ifx\archi@lay@draw\@empty\def\archi@cdraw{archiGroupDraw}\else\let\archi@cdraw\archi@lay@draw\fi
   \fi
 }
-\newcommand\ArchiLayer[4][]{%
+\newcommand\archi@drawbox[5]{%
   \begingroup
   \def\archi@lay@kind{neutral}\def\archi@lay@pad{11pt}\def\archi@lay@top{22pt}%
   \def\archi@lay@fill{}\def\archi@lay@draw{}%
-  \pgfqkeys{/archi/box}{#1}%
+  \pgfqkeys{/archi/box}{#2}%
   \archi@resolvecolors
   \def\archi@fitlist{}%
-  \modeltexEach{#4}{\archi@item}{\edef\archi@fitlist{\archi@fitlist(\archi@item) }}%
+  \modeltexEach{#5}{\archi@item}{\edef\archi@fitlist{\archi@fitlist(\archi@item) }}%
   \begin{scope}[on background layer]
-    \edef\archi@do{\noexpand\node[draw=\archi@cdraw,dashed,line width=0.7pt,rounded corners=5pt,
-      fill=\archi@cfill,inner sep=\archi@lay@pad,fit={\archi@fitlist}] (#2@inner) {};}%
+    \edef\archi@do{\noexpand\node[inner sep=\archi@lay@pad,fit={\archi@fitlist}] (#3@inner) {};}%
     \archi@do
-    \node[draw=\archi@cdraw,dashed,line width=0.7pt,rounded corners=5pt,
+    \node[draw=\archi@cdraw,#1,line width=0.7pt,rounded corners=5pt,
       fill=\archi@cfill,inner sep=0pt,
-      fit={([yshift=\archi@lay@top]#2@inner.north west) (#2@inner.south east)}] (#2) {};
+      fit={([yshift=\archi@lay@top]#3@inner.north west) (#3@inner.south east)}] (#3) {};
     \node[anchor=north west,font=\scriptsize\bfseries,text=\archi@cdraw,inner sep=5pt]
-      at (#2.north west) {#3};
+      at (#3.north west) {#4};
   \end{scope}
   \endgroup}
-\newcommand\ArchiGroup[4][]{%
-  \begingroup
-  \def\archi@lay@kind{neutral}\def\archi@lay@pad{9pt}\def\archi@lay@top{20pt}%
-  \def\archi@lay@fill{}\def\archi@lay@draw{}%
-  \pgfqkeys{/archi/box}{#1}%
-  \archi@resolvecolors
-  \def\archi@fitlist{}%
-  \modeltexEach{#4}{\archi@item}{\edef\archi@fitlist{\archi@fitlist(\archi@item) }}%
-  \begin{scope}[on background layer]
-    \edef\archi@do{\noexpand\node[inner sep=\archi@lay@pad,fit={\archi@fitlist}] (#2@inner) {};}%
-    \archi@do
-    \node[draw=\archi@cdraw,line width=0.7pt,rounded corners=4pt,fill=\archi@cfill,inner sep=0pt,
-      fit={([yshift=\archi@lay@top]#2@inner.north west) (#2@inner.south east)}] (#2) {};
-    \node[anchor=north west,font=\scriptsize\bfseries,text=\archi@cdraw,inner sep=4.5pt]
-      at (#2.north west) {#3};
-  \end{scope}
-  \endgroup}
-\newcommand\Grouping[4][]{\ArchiGroup[#1]{#2}{#3}{#4}}
-\def\archi@lrt{}\def\archi@lrest{}
-\pgfqkeys{/archi/link}{
-  route/.code={\edef\archi@lrt{\archi@lrt route=#1,}},
-  bend/.code={\edef\archi@lrt{\archi@lrt bend=#1,}},
-  .unknown/.code={\edef\archi@lrest{\archi@lrest,\pgfkeyscurrentname=\unexpanded{{#1}}}}
-}
-\modeltexLabelInstall{/archi/link}
-\newcommand\archi@dolink[5]{%
-  \begingroup
-  \modeltexLabelReset\def\archi@lrt{}\def\archi@lrest{}%
-  \pgfqkeys{/archi/link}{#2}%
-  \edef\archi@lo{\archi@lrt style={#1\unexpanded\expandafter{\archi@lrest}}}%
-  \expandafter\modeltexLink\expandafter[\archi@lo]{#3}{#4}{#5}%
-  \endgroup}
-
-\newcommand\ArchiServing[4][]{\archi@dolink{archi serving}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiRealize[4][]{\archi@dolink{archi realize}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiAssign[4][]{\archi@dolink{archi assign}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiTrigger[4][]{\archi@dolink{archi trigger}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiFlow[4][]{\archi@dolink{archi flow}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiAccess[4][]{\archi@dolink{archi access}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiAccessRead[4][]{\archi@dolink{archi access read}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiAccessReadWrite[4][]{\archi@dolink{archi access rw}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiAccessNone[4][]{\archi@dolink{archi access none}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiCompose[4][]{\archi@dolink{archi compose}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiAggregate[4][]{\archi@dolink{archi aggregate}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiSpecialize[4][]{\archi@dolink{archi specialize}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiInfluence[4][]{\archi@dolink{archi influence}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiAssoc[4][]{\archi@dolink{archi assoc}{#1}{#2}{#3}{#4}}
-\newcommand\ArchiAssocDirected[4][]{\archi@dolink{archi assoc directed}{#1}{#2}{#3}{#4}}
+\NewDocumentCommand\ArchiLayer{O{} m +m m}{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXStageGroup{#2}{#4}{\ArchiLayer[#1]{#2}{#3}{#4}}}
+    {\archi@drawbox{dashed}{#1}{#2}{#3}{#4}}}
+\NewDocumentCommand\ArchiGroup{O{} m +m m}{%
+  \ModelTeXIfCollectingTF
+    {\ModelTeXStageGroup{#2}{#4}{\ArchiGroup[#1]{#2}{#3}{#4}}}
+    {\archi@drawbox{solid}{#1}{#2}{#3}{#4}}}
+\NewDocumentCommand\Grouping{O{} m +m m}{\ArchiGroup[#1]{#2}{#3}{#4}}
 \endinput
 %%
 %% End of file `modeltex-archimate.sty'.
