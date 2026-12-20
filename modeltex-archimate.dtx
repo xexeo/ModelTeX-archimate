@@ -26,7 +26,7 @@
 % \fi
 %
 % \GetFileInfo{modeltex-archimate.sty}
-% \title{The \textsf{modeltex-archimate} package\\\large version 0.3.0 --- Core, Motivation \& Strategy Layers}
+% \title{The \textsf{modeltex-archimate} package\\\large version 0.5.0 --- Core, Motivation, Strategy, Physical \& Migration Layers}
 % \author{Geraldo Xexéo\\ Programa de Engenharia de Sistemas e Computação, COPPE\\ Universidade Federal do Rio de Janeiro}
 % \date{19 December 2026}
 % \maketitle
@@ -71,9 +71,9 @@
 %   \midrule
 %   \textbf{0.1.0} & Core \& Layered (done) & Business, Application, and Technology core elements with corner icons; 3D Technology Node; \cs{ArchiLayer}/\cs{ArchiGroup} via \texttt{fit}; 10 normative relationships; \textbf{Layered} and \textbf{Application Usage} viewpoints. \\
 %   \textbf{0.2.0} & Motivation Layer (done) & Chamfered motivation elements (\emph{Stakeholder}, \emph{Driver}, \emph{Assessment}, \emph{Goal}, \emph{Outcome}, \emph{Principle}, \emph{Requirement}, \emph{Constraint}, \emph{Value}), \cs{ArchiInfluence}, and \textbf{Goal Realization} viewpoint. \\
-%   \textbf{0.3.0} & \textbf{Strategy Layer} (current) & \emph{Resource}, \emph{Capability}, \emph{Value Stream}, \emph{Course of Action}; \textbf{Capability \& Value Stream} viewpoint. \\
-%   \textbf{0.4.0} & Physical Layer & \emph{Equipment}, \emph{Facility}, \emph{Distribution Network}, \emph{Material}; \emph{Physical Viewpoint}. \\
-%   \textbf{0.5.0} & Implementation \& Migration & \emph{Work Package}, \emph{Deliverable}, \emph{Plateau}, \emph{Gap}; \emph{Project}, \emph{Migration}, and \emph{Implementation} viewpoints. \\
+%   \textbf{0.3.0} & Strategy Layer (done) & \emph{Resource}, \emph{Capability}, \emph{Value Stream}, \emph{Course of Action}; \textbf{Capability \& Value Stream} viewpoint. \\
+%   \textbf{0.4.0} & Physical Layer (done) & \emph{Equipment}, \emph{Facility}, \emph{Distribution Network}, \emph{Material}; \textbf{Physical Viewpoint}. \\
+%   \textbf{0.5.0} & \textbf{Implementation \& Migration} (current) & \emph{Work Package}, \emph{Deliverable}, \emph{Implementation Event}, \emph{Plateau}, \emph{Gap}, \texttt{AND}/\texttt{OR} junctions; \textbf{Migration Viewpoint}. \\
 %   \textbf{0.6.0} & Business \& Application Views & \emph{Organization}, \emph{Business Process Cooperation}, \emph{Application Cooperation}, \emph{Information Structure}, and \emph{Service Realization} viewpoints. \\
 %   \textbf{0.7.0} & Technology Views \& Junctions & \emph{Technology}, \emph{Technology Usage}, \texttt{AND}/\texttt{OR} junctions, and nested composite helpers. \\
 %   \textbf{0.8.0} & Model Exchange & Importer from Open Group ArchiMate Model Exchange XML format. \\
@@ -83,7 +83,7 @@
 % \end{tabular}
 % \end{center}
 %
-% \section{User Reference (v0.3.0)}
+% \section{User Reference (v0.5.0)}
 %
 % \subsection{Environment}
 % \DescribeEnv{archimate}\texttt{\textbackslash begin\{archimate\}[tikz options] \dots \textbackslash end\{archimate\}}
@@ -105,6 +105,11 @@
 %     \cs{Value}.
 %   \item \textbf{Strategy Layer (coral/peach):} \cs{Resource}, \cs{Capability},
 %     \cs{ValueStream}, \cs{CourseOfAction}.
+%   \item \textbf{Physical Layer (green, 3D \& logistics):} \cs{Equipment}, \cs{Facility},
+%     \cs{DistributionNetwork}, \cs{Material}.
+%   \item \textbf{Implementation \& Migration Layer (rose/teal):} \cs{WorkPackage},
+%     \cs{Deliverable}, \cs{ImplementationEvent}, \cs{Plateau}, \cs{Gap}, plus
+%     junctions \cs{ArchiAnd} and \cs{ArchiOr}.
 % \end{itemize}
 %
 % \subsection{Containers: Layers and Groupings}
@@ -174,9 +179,9 @@
 % wrap child nodes automatically without manual box coordinates.
 %    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-archimate}[2026/12/20 v0.3.0 ArchiMate 3.2 diagrams with TikZ]
+\ProvidesPackage{modeltex-archimate}[2026/12/20 v0.5.0 ArchiMate 3.2 diagrams with TikZ]
 \RequirePackage{modeltex-base}
-\usetikzlibrary{fit,backgrounds,shapes.misc,shapes.geometric}
+\usetikzlibrary{fit,backgrounds,shapes.misc,shapes.geometric,shapes.symbols}
 \modeltexDefaultRoute{straight}
 %    \end{modeltexmanualcode}
 %
@@ -199,6 +204,11 @@
 \definecolor{archiStratFill}{HTML}{FDE4CA}
 \definecolor{archiStratDraw}{HTML}{B45309}
 \definecolor{archiStratBand}{HTML}{FFF7ED}
+\definecolor{archiImplFill}{HTML}{FCE4EC}
+\definecolor{archiImplDraw}{HTML}{AD1457}
+\definecolor{archiImplBand}{HTML}{FFF5F8}
+\definecolor{archiPlatFill}{HTML}{D1FAE5}
+\definecolor{archiPlatDraw}{HTML}{0F766E}
 \definecolor{archiGroupFill}{HTML}{F8FAFC}
 \definecolor{archiGroupDraw}{HTML}{64748B}
 %    \end{modeltexmanualcode}
@@ -391,6 +401,78 @@
         ([xshift=-4.0mm,yshift=-3.6mm]path picture bounding box.north east);
     }
   },
+  % --- Physical Layer corner icons ---
+  archi icon equipment/.style={
+    path picture={
+      \draw[line width=0.55pt,archiTechDraw]
+        ([xshift=-3.8mm,yshift=-3.6mm]path picture bounding box.north east) circle (1.4mm)
+        ([xshift=-3.8mm,yshift=-3.6mm]path picture bounding box.north east) circle (0.5mm);
+      \foreach \a in {0,60,120,180,240,300} {
+        \draw[line width=0.55pt,archiTechDraw]
+          ([xshift=-3.8mm,yshift=-3.6mm]path picture bounding box.north east) ++(\a:1.4mm) -- ++(\a:0.65mm);
+      }
+    }
+  },
+  archi icon facility/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiTechDraw]
+        ([xshift=-6.2mm,yshift=-4.9mm]path picture bounding box.north east) -- ++(0,2.4mm) -- ++(1.3mm,-0.9mm)
+        -- ++(0,0.9mm) -- ++(1.3mm,-0.9mm) -- ++(0,0.9mm) -- ++(1.4mm,-0.9mm) -- ++(0,-1.5mm) -- cycle;
+    }
+  },
+  archi icon distnet/.style={
+    path picture={
+      \draw[line width=0.55pt,archiTechDraw,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}]
+        ([xshift=-6.4mm,yshift=-3.4mm]path picture bounding box.north east) -- ++(4.2mm,0);
+    }
+  },
+  archi icon material/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiTechDraw]
+        ([xshift=-5.8mm,yshift=-4.9mm]path picture bounding box.north east) rectangle ++(2.4mm,2.0mm)
+        ([xshift=-5.8mm,yshift=-2.9mm]path picture bounding box.north east) -- ++(1.0mm,0.9mm) -- ++(2.4mm,0) -- ++(-1.0mm,-0.9mm)
+        ([xshift=-3.4mm,yshift=-4.9mm]path picture bounding box.north east) -- ++(1.0mm,0.9mm) -- ++(0,2.0mm);
+    }
+  },
+  % --- Implementation & Migration corner icons ---
+  archi icon impevent/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiImplDraw]
+        ([xshift=-6.2mm,yshift=-2.3mm]path picture bounding box.north east) -- ++(3.0mm,0)
+        arc[start angle=90,end angle=-90,radius=1.15mm] -- ++(-3.0mm,0) -- ++(0.9mm,1.15mm) -- cycle;
+    }
+  },
+  archi icon plateau/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiPlatDraw]
+        ([xshift=-5.8mm,yshift=-2.5mm]path picture bounding box.north east) -- ++(3.4mm,0)
+        ([xshift=-5.8mm,yshift=-3.6mm]path picture bounding box.north east) -- ++(3.4mm,0)
+        ([xshift=-5.8mm,yshift=-4.7mm]path picture bounding box.north east) -- ++(3.4mm,0);
+    }
+  },
+  archi icon gap/.style={
+    path picture={
+      \draw[line width=0.55pt,archiPlatDraw]
+        ([xshift=-4.2mm,yshift=-3.6mm]path picture bounding box.north east) circle (1.3mm);
+      \draw[line width=0.55pt,archiPlatDraw]
+        ([xshift=-6.3mm,yshift=-3.1mm]path picture bounding box.north east) -- ++(4.2mm,0)
+        ([xshift=-6.3mm,yshift=-4.1mm]path picture bounding box.north east) -- ++(4.2mm,0);
+    }
+  },
+  archi 3d plateau/.style={
+    append after command={
+      \pgfextra{
+        \begin{pgfinterruptpath}
+          \draw[draw=archiPlatDraw,fill=archiPlatFill!80!black!20,line join=round]
+            (\tikzlastnode.north west) -- ++(2.2mm,2.0mm) -- ([xshift=2.2mm,yshift=2.0mm]\tikzlastnode.north east)
+            -- (\tikzlastnode.north east) -- cycle;
+          \draw[draw=archiPlatDraw,fill=archiPlatFill!65!black!25,line join=round]
+            (\tikzlastnode.north east) -- ++(2.2mm,2.0mm) -- ([xshift=2.2mm,yshift=2.0mm]\tikzlastnode.south east)
+            -- (\tikzlastnode.south east) -- cycle;
+        \end{pgfinterruptpath}
+      }
+    }
+  },
   archi passive bar/.style={
     path picture={
       \draw[line width=0.55pt,#1]
@@ -456,7 +538,22 @@
   archi resource/.style={archi base,draw=archiStratDraw,fill=archiStratFill,archi icon resource},
   archi capability/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon capability},
   archi value stream/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon valuestream},
-  archi course of action/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon course}
+  archi course of action/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon course},
+  % Physical Layer
+  archi equipment/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box,archi icon equipment},
+  archi facility/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box,archi icon facility},
+  archi distribution network/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon distnet},
+  archi material/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon material},
+  % Implementation & Migration Layer
+  archi work package/.style={archi base,draw=archiImplDraw,fill=archiImplFill,rounded corners=6pt},
+  archi deliverable/.style={archi base,tape,tape bend top=none,tape bend bottom=in and out,tape bend height=4pt,
+    draw=archiImplDraw,fill=archiImplFill,minimum height=1.28cm},
+  archi implementation event/.style={archi base,draw=archiImplDraw,fill=archiImplFill,rounded corners=6pt,archi icon impevent},
+  archi plateau/.style={archi base,draw=archiPlatDraw,fill=archiPlatFill,archi 3d plateau,archi icon plateau},
+  archi gap/.style={archi base,draw=archiPlatDraw,fill=archiPlatFill,dashed,rounded corners=8pt,archi icon gap},
+  % Junctions
+  archi and/.style={draw=black,fill=black,circle,minimum size=2.6mm,inner sep=0pt},
+  archi or/.style={draw=black,fill=white,circle,minimum size=2.8mm,inner sep=0pt,line width=0.7pt}
 }
 %    \end{modeltexmanualcode}
 %
@@ -523,6 +620,23 @@
 \newcommand\Capability[3][]{\modeltexMake{archi capability}{#1}{#2}{#3}}
 \newcommand\ValueStream[3][]{\modeltexMake{archi value stream}{#1}{#2}{#3}}
 \newcommand\CourseOfAction[3][]{\modeltexMake{archi course of action}{#1}{#2}{#3}}
+
+% Physical Layer elements
+\newcommand\Equipment[3][]{\modeltexMake{archi equipment}{#1}{#2}{#3}}
+\newcommand\Facility[3][]{\modeltexMake{archi facility}{#1}{#2}{#3}}
+\newcommand\DistributionNetwork[3][]{\modeltexMake{archi distribution network}{#1}{#2}{#3}}
+\newcommand\Material[3][]{\modeltexMake{archi material}{#1}{#2}{#3}}
+
+% Implementation & Migration elements
+\newcommand\WorkPackage[3][]{\modeltexMake{archi work package}{#1}{#2}{#3}}
+\newcommand\Deliverable[3][]{\modeltexMake{archi deliverable}{#1}{#2}{#3}}
+\newcommand\ImplementationEvent[3][]{\modeltexMake{archi implementation event}{#1}{#2}{#3}}
+\newcommand\Plateau[3][]{\modeltexMake{archi plateau}{#1}{#2}{#3}}
+\newcommand\Gap[3][]{\modeltexMake{archi gap}{#1}{#2}{#3}}
+
+% Junctions (AND / OR)
+\newcommand\ArchiAnd[2][]{\modeltexMake{archi and}{#1}{#2}{}}
+\newcommand\ArchiOr[2][]{\modeltexMake{archi or}{#1}{#2}{}}
 %    \end{modeltexmanualcode}
 %
 % \subsection{Background Containers: \cs{ArchiLayer} and \cs{ArchiGroup}}
@@ -554,9 +668,15 @@
       \def\archi@cfill{archiMotBand}\def\archi@cdraw{archiMotDraw}%
     \else\def\archi@tmp{strategy}\ifx\archi@lay@kind\archi@tmp
       \def\archi@cfill{archiStratBand}\def\archi@cdraw{archiStratDraw}%
+    \else\def\archi@tmp{physical}\ifx\archi@lay@kind\archi@tmp
+      \def\archi@cfill{archiTechBand}\def\archi@cdraw{archiTechDraw}%
+    \else\def\archi@tmp{implementation}\ifx\archi@lay@kind\archi@tmp
+      \def\archi@cfill{archiImplBand}\def\archi@cdraw{archiImplDraw}%
+    \else\def\archi@tmp{migration}\ifx\archi@lay@kind\archi@tmp
+      \def\archi@cfill{archiImplBand}\def\archi@cdraw{archiImplDraw}%
     \else
       \def\archi@cfill{archiGroupFill}\def\archi@cdraw{archiGroupDraw}%
-    \fi\fi\fi\fi\fi
+    \fi\fi\fi\fi\fi\fi\fi\fi
   \else
     \let\archi@cfill\archi@lay@fill
     \ifx\archi@lay@draw\@empty\def\archi@cdraw{archiGroupDraw}\else\let\archi@cdraw\archi@lay@draw\fi

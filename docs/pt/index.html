@@ -41,13 +41,13 @@
           <img class="hero-logo" src="../logo.png" alt="modeltex-archimate logo">
         </div>
         <div class="badges">
-          <span class="badge stable">v0.3.0</span>
+          <span class="badge stable">v0.5.0</span>
           <span class="badge neutral">ArchiMate 3.2</span>
           <span class="badge neutral">LaTeX / TikZ</span>
           <span class="badge neutral">LPPL 1.3c</span>
         </div>
         <h1>Diagramas ArchiMate 3.2 para LaTeX, desenhados com TikZ</h1>
-        <p class="lead">Modele visões de Arquitetura Empresarial nas camadas de Motivação, Estratégia, Negócio, Aplicação e Tecnologia com ícones normativos de canto, caixas chanfradas, nós 3D, faixas automáticas e relações tipadas — tudo sobre o <code>modeltex-base</code>.</p>
+        <p class="lead">Modele visões de Arquitetura Empresarial em todas as 7 camadas do ArchiMate 3.2 — Motivação, Estratégia, Negócio, Aplicação, Tecnologia, Física e Implementação &amp; Migração — com ícones normativos, nós/platôs 3D, junções AND/OR, faixas automáticas e relações tipadas sobre o <code>modeltex-base</code>.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="../manual.pdf">Manual (PDF)</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-archimate" rel="noopener" target="_blank">Código no GitHub ↗</a>
@@ -58,18 +58,18 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">O que está na v0.3.0</h2>
+        <h2 class="sec-title">O que está na v0.5.0</h2>
         <p class="sec-sub">Gerado de um único fonte literato amplamente comentado (<code>modeltex-archimate.dtx</code>) sobre o <code>modeltex-base</code>.</p>
         <div class="cards-3">
           <article class="card">
-            <span class="pill-tag">5 Camadas</span>
-            <h3>Núcleo, Motivação e Estratégia</h3>
-            <p>Negócio (amarelo), Aplicação (ciano), Tecnologia (verde, nós 3D), Motivação (lavanda, cantos chanfrados) e Estratégia (coral) com ícones normativos ArchiMate 3.2.</p>
+            <span class="pill-tag">Todas as 7 Camadas</span>
+            <h3>Cobertura completa de camadas</h3>
+            <p>Negócio, Aplicação, Tecnologia, Física (fábrica/engrenagem/cubo), Motivação (chanfrada), Estratégia (coral) e Implementação &amp; Migração (pacotes, entregáveis, platôs 3D e lacunas).</p>
           </article>
           <article class="card">
-            <span class="pill-tag">Contêineres</span>
-            <h3>Camadas e grupos automáticos</h3>
-            <p><code>\ArchiLayer</code> e <code>\ArchiGroup</code> envolvem listas de nós automaticamente na camada de fundo do TikZ via <code>fit</code> — sem cálculo manual de caixas.</p>
+            <span class="pill-tag">Contêineres e Junções</span>
+            <h3>Camadas, grupos e AND/OR</h3>
+            <p><code>\ArchiLayer</code> e <code>\ArchiGroup</code> envolvem listas de nós automaticamente via <code>fit</code>, junto com junções <code>\ArchiAnd</code> e <code>\ArchiOr</code>.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Relações</span>
@@ -108,6 +108,18 @@
             <figure style="margin:12px 0 0;"><img src="../ex-strategy.png" alt="Exemplo de Visão de Estratégia, Capacidades e Fluxo de Valor ArchiMate 3.2" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
           </article>
         </div>
+        <div class="cards-2" style="margin-top:24px;">
+          <article class="card">
+            <span class="pill-tag">Visão Física</span>
+            <h3>Instalações, Equipamentos, Materiais e Logística</h3>
+            <figure style="margin:12px 0 0;"><img src="../ex-physical.png" alt="Exemplo de Visão Física ArchiMate 3.2" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Implementação e Migração</span>
+            <h3>Platôs, Lacunas, Pacotes de Trabalho e Junção AND</h3>
+            <figure style="margin:12px 0 0;"><img src="../ex-migration.png" alt="Exemplo de Visão de Implementação e Migração ArchiMate 3.2" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -122,9 +134,9 @@
             <p><strong>v0.1–v0.3 (atual):</strong> 3 camadas nucleares, Camada de Motivação (cantos chanfrados, Influência) e Camada de Estratégia (Recursos, Capacidades, Value Streams e Cursos de Ação).</p>
           </article>
           <article class="card">
-            <span class="pill-tag">v0.4 – v0.7</span>
-            <h3>Física, Migração e Visões</h3>
-            <p><strong>v0.4:</strong> Camada Física. <strong>v0.5:</strong> Implementação e Migração (Work Package, Plateau, Gap). <strong>v0.6–0.7:</strong> Cooperação, Uso de Tecnologia e junções AND/OR.</p>
+            <span class="pill-tag">v0.4 – v0.5 · Concluído</span>
+            <h3>Física, Migração e Junções</h3>
+            <p><strong>v0.4–v0.5 (atual):</strong> Camada Física, Implementação e Migração (Work Package, Deliverable, Plateau, Gap) e junções AND/OR. <strong>Próximo (v0.6–0.7):</strong> Visões de Cooperação e Uso de Tecnologia.</p>
           </article>
           <article class="card">
             <span class="pill-tag">v0.8 – v1.0</span>
