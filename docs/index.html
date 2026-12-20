@@ -49,10 +49,12 @@
         <h1>Complete ArchiMate 3.2 diagrams for LaTeX, drawn with TikZ</h1>
         <p class="lead">Model every Enterprise Architecture viewpoint in publication-grade vector graphics. All 60 normative ArchiMate 3.2 elements across 7 layers, top-right corner notation icons, 3D nodes &amp; plateaus, automatic <code>fit</code> layer containers, AND/OR junctions, and all 11 relationships — generated from a single commented <code>.dtx</code> source over <code>modeltex-base</code>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="manual.pdf">Read the Manual (PDF)</a>
-          <a class="btn btn-gold" href="#viewpoints">Explore 10 Viewpoints</a>
-          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-archimate" rel="noopener" target="_blank">Source on GitHub ↗</a>
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-archimate">GitHub</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual</a>
+          <a class="btn btn-secondary" href="#quick-reference">Quick Reference</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
+
         <div class="stats-strip" aria-label="Package metrics">
           <div class="stat-box"><span class="stat-num">60</span><span class="stat-lbl">Normative Elements</span></div>
           <div class="stat-box"><span class="stat-num">7</span><span class="stat-lbl">ArchiMate Layers</span></div>
@@ -478,6 +480,25 @@ lualatex modeltex-archimate.dtx</code></pre>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+      <section class="alt" id="quick-reference">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference</h2>
+        <p>Declare actors and processes before typing their relationships. <a href="manual.pdf">See the manual for all options.</a></p>
+        <pre><code>\usepackage{modeltex-archimate}
+
+\begin{archimate}[monochrome]
+  \BusinessActor[at={(0,4.2)}]{c}{Customer}
+  \BusinessService[at={(4.4,4.2)}]{bs}{Claim Service}
+  \BusinessProcess[at={(4.4,2.2)}]{bp}{Handle Claim}
+  \ApplicationComponent[at={(4.4,0)}]{ac}{CRM System}
+  \ArchiLayer[layer=business]{lb}{Business Layer}{c,bs,bp}
+  \ArchiLayer[layer=application]{la}{Application Layer}{ac}
+  \ArchiServing[label pos=n]{bs}{c}{serving}
+  \ArchiRealize[label pos=e]{bp}{bs}{realizes}
+  \ArchiServing[label pos=e]{ac}{bp}{serves}
+\end{archimate}</code></pre>
       </div>
     </section>
   </main>
