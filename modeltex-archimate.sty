@@ -12,9 +12,271 @@
 %% GENERATED FILE: do not edit; change modeltex-archimate.dtx instead.
 %% 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-archimate}[2026/12/19 v0.0.1 ArchiMate diagrams with TikZ (work in progress)]
+\ProvidesPackage{modeltex-archimate}[2026/12/19 v0.1.0 ArchiMate 3.2 diagrams with TikZ]
 \RequirePackage{modeltex-base}
+\usetikzlibrary{fit,backgrounds}
 \modeltexDefaultRoute{straight}
+\definecolor{archiBusinessFill}{HTML}{FFF9C4}
+\definecolor{archiBusinessDraw}{HTML}{9E8A22}
+\definecolor{archiBusinessBand}{HTML}{FFFDE7}
+\definecolor{archiAppFill}{HTML}{C6F3FF}
+\definecolor{archiAppDraw}{HTML}{247B96}
+\definecolor{archiAppBand}{HTML}{F0FBFF}
+\definecolor{archiTechFill}{HTML}{D2EDC3}
+\definecolor{archiTechDraw}{HTML}{3F7A33}
+\definecolor{archiTechBand}{HTML}{F2FAF0}
+\definecolor{archiGroupFill}{HTML}{F8FAFC}
+\definecolor{archiGroupDraw}{HTML}{64748B}
+\tikzset{
+  % Base geometry shared by all ArchiMate elements
+  archi base/.style={
+    modeltex node,
+    minimum width=3.15cm,
+    minimum height=1.22cm,
+    text width=2.55cm,
+    inner xsep=5pt,
+    inner ysep=5pt,
+    align=center,
+    font=\small
+  },
+  % --- Corner icon helpers (drawn inside path picture relative to north east) ---
+  archi icon actor/.style={
+    path picture={
+      \draw[line width=0.55pt,archiBusinessDraw]
+        ([xshift=-3.8mm,yshift=-2.1mm]path picture bounding box.north east) circle (0.9mm)
+        ([xshift=-3.8mm,yshift=-3.0mm]path picture bounding box.north east) -- ++(0,-1.8mm)
+        ([xshift=-5.1mm,yshift=-3.6mm]path picture bounding box.north east) -- ++(2.6mm,0)
+        ([xshift=-3.8mm,yshift=-4.8mm]path picture bounding box.north east) -- ++(-1.1mm,-1.3mm)
+        ([xshift=-3.8mm,yshift=-4.8mm]path picture bounding box.north east) -- ++(1.1mm,-1.3mm);
+    }
+  },
+  archi icon role/.style={
+    path picture={
+      \draw[line width=0.55pt,archiBusinessDraw,rounded corners=1.2pt]
+        ([xshift=-6.0mm,yshift=-1.9mm]path picture bounding box.north east) rectangle ++(4.0mm,-2.2mm);
+      \draw[line width=0.55pt,archiBusinessDraw]
+        ([xshift=-5.0mm,yshift=-1.9mm]path picture bounding box.north east) -- ++(0,-2.2mm);
+    }
+  },
+  archi icon process/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiBusinessDraw]
+        ([xshift=-6.2mm,yshift=-2.3mm]path picture bounding box.north east) -- ++(2.3mm,0) -- ++(0,0.7mm)
+        -- ++(1.6mm,-1.4mm) -- ++(-1.6mm,-1.4mm) -- ++(0,0.7mm) -- ++(-2.3mm,0) -- cycle;
+    }
+  },
+  archi icon function/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiBusinessDraw]
+        ([xshift=-5.5mm,yshift=-4.9mm]path picture bounding box.north east) -- ++(0,2.0mm) -- ++(1.5mm,1.1mm)
+        -- ++(1.5mm,-1.1mm) -- ++(0,-2.0mm) -- ++(-1.5mm,1.1mm) -- cycle;
+    }
+  },
+  archi icon service/.style={
+    path picture={
+      \draw[line width=0.55pt,#1,rounded corners=1.1pt]
+        ([xshift=-6.8mm,yshift=-2.0mm]path picture bounding box.north east) rectangle ++(4.0mm,-2.0mm);
+    }
+  },
+  archi icon component/.style={
+    path picture={
+      \draw[line width=0.55pt,archiAppDraw,fill=archiAppFill]
+        ([xshift=-5.4mm,yshift=-1.7mm]path picture bounding box.north east) rectangle ++(3.4mm,-3.9mm);
+      \draw[line width=0.55pt,archiAppDraw,fill=archiAppFill]
+        ([xshift=-6.2mm,yshift=-2.3mm]path picture bounding box.north east) rectangle ++(1.5mm,-0.9mm);
+      \draw[line width=0.55pt,archiAppDraw,fill=archiAppFill]
+        ([xshift=-6.2mm,yshift=-4.0mm]path picture bounding box.north east) rectangle ++(1.5mm,-0.9mm);
+    }
+  },
+  archi icon interface/.style={
+    path picture={
+      \draw[line width=0.55pt,archiAppDraw]
+        ([xshift=-6.1mm,yshift=-3.1mm]path picture bounding box.north east) -- ++(2.0mm,0);
+      \draw[line width=0.55pt,archiAppDraw]
+        ([xshift=-3.1mm,yshift=-3.1mm]path picture bounding box.north east) circle (1.0mm);
+    }
+  },
+  archi icon software/.style={
+    path picture={
+      \draw[line width=0.55pt,archiTechDraw]
+        ([xshift=-3.5mm,yshift=-3.2mm]path picture bounding box.north east) circle (1.4mm);
+      \draw[line width=0.55pt,archiTechDraw,fill=archiTechFill]
+        ([xshift=-4.4mm,yshift=-3.9mm]path picture bounding box.north east) circle (1.4mm);
+    }
+  },
+  archi icon artifact/.style={
+    path picture={
+      \draw[line width=0.55pt,archiTechDraw]
+        ([xshift=-5.4mm,yshift=-1.7mm]path picture bounding box.north east) -- ++(2.2mm,0) -- ++(1.1mm,-1.1mm)
+        -- ++(0,-2.8mm) -- ++(-3.3mm,0) -- cycle;
+      \draw[line width=0.55pt,archiTechDraw]
+        ([xshift=-3.2mm,yshift=-1.7mm]path picture bounding box.north east) -- ++(0,-1.1mm) -- ++(1.1mm,0);
+    }
+  },
+  archi passive bar/.style={
+    path picture={
+      \draw[line width=0.55pt,#1]
+        ([yshift=-2.6mm]path picture bounding box.north west) --
+        ([yshift=-2.6mm]path picture bounding box.north east);
+    }
+  },
+  % 3D isometric bevels for Technology Node and Device
+  archi 3d box/.style={
+    append after command={
+      \pgfextra{
+        \begin{pgfinterruptpath}
+          \draw[draw=archiTechDraw,fill=archiTechFill!80!black!25,line join=round]
+            (\tikzlastnode.north west) -- ++(2.2mm,2.0mm) -- ([xshift=2.2mm,yshift=2.0mm]\tikzlastnode.north east)
+            -- (\tikzlastnode.north east) -- cycle;
+          \draw[draw=archiTechDraw,fill=archiTechFill!65!black!30,line join=round]
+            (\tikzlastnode.north east) -- ++(2.2mm,2.0mm) -- ([xshift=2.2mm,yshift=2.0mm]\tikzlastnode.south east)
+            -- (\tikzlastnode.south east) -- cycle;
+        \end{pgfinterruptpath}
+      }
+    }
+  }
+}
+\tikzset{
+  % Business Layer
+  archi business actor/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon actor},
+  archi business role/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi icon role},
+  archi business process/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=6pt,archi icon process},
+  archi business function/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=6pt,archi icon function},
+  archi business service/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,rounded corners=13pt,archi icon service=archiBusinessDraw},
+  archi business object/.style={archi base,draw=archiBusinessDraw,fill=archiBusinessFill,archi passive bar=archiBusinessDraw},
+  % Application Layer
+  archi application component/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon component},
+  archi application service/.style={archi base,draw=archiAppDraw,fill=archiAppFill,rounded corners=13pt,archi icon service=archiAppDraw},
+  archi application interface/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi icon interface},
+  archi data object/.style={archi base,draw=archiAppDraw,fill=archiAppFill,archi passive bar=archiAppDraw},
+  % Technology Layer
+  archi technology node/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box},
+  archi device/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box},
+  archi system software/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon software},
+  archi technology service/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=13pt,archi icon service=archiTechDraw},
+  archi artifact/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon artifact}
+}
+\tikzset{
+  archi serving/.style={arrows={-{Straight Barb[length=2.4mm,width=2.2mm]}}},
+  archi realize/.style={dashed,arrows={-{Triangle[open,length=2.5mm,width=2.3mm,fill=white]}}},
+  archi assign/.style={arrows={{Circle[length=1.6mm,fill=black]}-{Stealth[length=2.2mm]}}},
+  archi trigger/.style={arrows={-{Stealth[length=2.4mm]}}},
+  archi flow/.style={dashed,arrows={-{Stealth[length=2.4mm]}}},
+  archi access/.style={densely dotted,arrows={-{Straight Barb[length=2.2mm]}}},
+  archi compose/.style={arrows={{Diamond[length=2.8mm,width=1.9mm,fill=black]}-}},
+  archi aggregate/.style={arrows={{Diamond[open,length=2.8mm,width=1.9mm,fill=white]}-}},
+  archi specialize/.style={arrows={-{Triangle[open,length=2.5mm,width=2.3mm,fill=white]}}},
+  archi assoc/.style={arrows={-}}
+}
+\newenvironment{archimate}[1][]{\begin{modeltexpicture}[#1]}{\end{modeltexpicture}}
+
+\newcommand\BusinessActor[3][]{\modeltexMake{archi business actor}{#1}{#2}{#3}}
+\newcommand\BusinessRole[3][]{\modeltexMake{archi business role}{#1}{#2}{#3}}
+\newcommand\BusinessProcess[3][]{\modeltexMake{archi business process}{#1}{#2}{#3}}
+\newcommand\BusinessFunction[3][]{\modeltexMake{archi business function}{#1}{#2}{#3}}
+\newcommand\BusinessService[3][]{\modeltexMake{archi business service}{#1}{#2}{#3}}
+\newcommand\BusinessObject[3][]{\modeltexMake{archi business object}{#1}{#2}{#3}}
+
+\newcommand\ApplicationComponent[3][]{\modeltexMake{archi application component}{#1}{#2}{#3}}
+\newcommand\ApplicationService[3][]{\modeltexMake{archi application service}{#1}{#2}{#3}}
+\newcommand\ApplicationInterface[3][]{\modeltexMake{archi application interface}{#1}{#2}{#3}}
+\newcommand\DataObject[3][]{\modeltexMake{archi data object}{#1}{#2}{#3}}
+
+\newcommand\TechnologyNode[3][]{\modeltexMake{archi technology node}{#1}{#2}{#3}}
+\newcommand\ArchiNode[3][]{\modeltexMake{archi technology node}{#1}{#2}{#3}}
+\newcommand\Device[3][]{\modeltexMake{archi device}{#1}{#2}{#3}}
+\newcommand\SystemSoftware[3][]{\modeltexMake{archi system software}{#1}{#2}{#3}}
+\newcommand\TechnologyService[3][]{\modeltexMake{archi technology service}{#1}{#2}{#3}}
+\newcommand\Artifact[3][]{\modeltexMake{archi artifact}{#1}{#2}{#3}}
+\def\archi@lay@kind{neutral}
+\def\archi@lay@pad{10pt}
+\def\archi@lay@top{22pt}
+\def\archi@lay@fill{}
+\def\archi@lay@draw{}
+\pgfqkeys{/archi/box}{
+  layer/.store in=\archi@lay@kind,
+  pad/.store in=\archi@lay@pad,
+  top pad/.store in=\archi@lay@top,
+  fill/.store in=\archi@lay@fill,
+  draw/.store in=\archi@lay@draw
+}
+\def\archi@resolvecolors{%
+  \ifx\archi@lay@fill\@empty
+    \def\archi@tmp{business}\ifx\archi@lay@kind\archi@tmp
+      \def\archi@cfill{archiBusinessBand}\def\archi@cdraw{archiBusinessDraw}%
+    \else\def\archi@tmp{application}\ifx\archi@lay@kind\archi@tmp
+      \def\archi@cfill{archiAppBand}\def\archi@cdraw{archiAppDraw}%
+    \else\def\archi@tmp{technology}\ifx\archi@lay@kind\archi@tmp
+      \def\archi@cfill{archiTechBand}\def\archi@cdraw{archiTechDraw}%
+    \else
+      \def\archi@cfill{archiGroupFill}\def\archi@cdraw{archiGroupDraw}%
+    \fi\fi\fi
+  \else
+    \let\archi@cfill\archi@lay@fill
+    \ifx\archi@lay@draw\@empty\def\archi@cdraw{archiGroupDraw}\else\let\archi@cdraw\archi@lay@draw\fi
+  \fi
+}
+\newcommand\ArchiLayer[4][]{%
+  \begingroup
+  \def\archi@lay@kind{neutral}\def\archi@lay@pad{11pt}\def\archi@lay@top{22pt}%
+  \def\archi@lay@fill{}\def\archi@lay@draw{}%
+  \pgfqkeys{/archi/box}{#1}%
+  \archi@resolvecolors
+  \def\archi@fitlist{}%
+  \modeltexEach{#4}{\archi@item}{\edef\archi@fitlist{\archi@fitlist(\archi@item) }}%
+  \begin{scope}[on background layer]
+    \edef\archi@do{\noexpand\node[draw=\archi@cdraw,dashed,line width=0.7pt,rounded corners=5pt,
+      fill=\archi@cfill,inner sep=\archi@lay@pad,fit={\archi@fitlist}] (#2@inner) {};}%
+    \archi@do
+    \node[draw=\archi@cdraw,dashed,line width=0.7pt,rounded corners=5pt,
+      fill=\archi@cfill,inner sep=0pt,
+      fit={([yshift=\archi@lay@top]#2@inner.north west) (#2@inner.south east)}] (#2) {};
+    \node[anchor=north west,font=\scriptsize\bfseries,text=\archi@cdraw,inner sep=5pt]
+      at (#2.north west) {#3};
+  \end{scope}
+  \endgroup}
+\newcommand\ArchiGroup[4][]{%
+  \begingroup
+  \def\archi@lay@kind{neutral}\def\archi@lay@pad{9pt}\def\archi@lay@top{20pt}%
+  \def\archi@lay@fill{}\def\archi@lay@draw{}%
+  \pgfqkeys{/archi/box}{#1}%
+  \archi@resolvecolors
+  \def\archi@fitlist{}%
+  \modeltexEach{#4}{\archi@item}{\edef\archi@fitlist{\archi@fitlist(\archi@item) }}%
+  \begin{scope}[on background layer]
+    \edef\archi@do{\noexpand\node[inner sep=\archi@lay@pad,fit={\archi@fitlist}] (#2@inner) {};}%
+    \archi@do
+    \node[draw=\archi@cdraw,line width=0.7pt,rounded corners=4pt,fill=\archi@cfill,inner sep=0pt,
+      fit={([yshift=\archi@lay@top]#2@inner.north west) (#2@inner.south east)}] (#2) {};
+    \node[anchor=north west,font=\scriptsize\bfseries,text=\archi@cdraw,inner sep=4.5pt]
+      at (#2.north west) {#3};
+  \end{scope}
+  \endgroup}
+\def\archi@lrt{}\def\archi@lrest{}
+\pgfqkeys{/archi/link}{
+  route/.code={\edef\archi@lrt{\archi@lrt route=#1,}},
+  bend/.code={\edef\archi@lrt{\archi@lrt bend=#1,}},
+  .unknown/.code={\edef\archi@lrest{\archi@lrest,\pgfkeyscurrentname=\unexpanded{{#1}}}}
+}
+\modeltexLabelInstall{/archi/link}
+\newcommand\archi@dolink[5]{%
+  \begingroup
+  \modeltexLabelReset\def\archi@lrt{}\def\archi@lrest{}%
+  \pgfqkeys{/archi/link}{#2}%
+  \edef\archi@lo{\archi@lrt style={#1\unexpanded\expandafter{\archi@lrest}}}%
+  \expandafter\modeltexLink\expandafter[\archi@lo]{#3}{#4}{#5}%
+  \endgroup}
+
+\newcommand\ArchiServing[4][]{\archi@dolink{archi serving}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiRealize[4][]{\archi@dolink{archi realize}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiAssign[4][]{\archi@dolink{archi assign}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiTrigger[4][]{\archi@dolink{archi trigger}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiFlow[4][]{\archi@dolink{archi flow}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiAccess[4][]{\archi@dolink{archi access}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiCompose[4][]{\archi@dolink{archi compose}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiAggregate[4][]{\archi@dolink{archi aggregate}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiSpecialize[4][]{\archi@dolink{archi specialize}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiAssoc[4][]{\archi@dolink{archi assoc}{#1}{#2}{#3}{#4}}
 \endinput
 %%
 %% End of file `modeltex-archimate.sty'.

@@ -1,33 +1,33 @@
 ![modeltex-archimate logo](logo.png)
 
-# modeltex-archimate - ArchiMate diagrams with TikZ
+# modeltex-archimate — ArchiMate 3.2 Diagrams with TikZ
 
-The ArchiMate layers and relationships (spelling kept as requested; named ModelTeX-archimate). Part of the ModelTeX family of diagram packages (modeltex-bpmn, modeltex-uml, modeltex-base, ...); it uses [modeltex-base](https://github.com/xexeo/ModelTeX-base) for what every package does the same way: nodes, links, routing (straight, curved, orthogonal) and the label keys `label pos`, `label at`, `label align`, `label rotate`.
+Open Group ArchiMate 3.2 enterprise architecture diagrams for LaTeX and TikZ, built on [modeltex-base](https://github.com/xexeo/ModelTeX-base).
 
-Status: Work in progress.
+Status: **v0.1.0** — Core Business, Application, and Technology layers with normative corner icons, 3D technology nodes, automatic background layer/group containers (`\ArchiLayer`, `\ArchiGroup`), 10 typed ArchiMate relationships, and the **Layered Viewpoint** & **Application Usage Viewpoint**.
 
 Web site: https://xexeo.github.io/ModelTeX-archimate/
 
-Every diagram has two languages: an **easy language** (short commands) and a **TikZ language** (styles and macros on which the easy one is built).
+## Sequential Roadmap to v1.0.0
 
-## Source
+- **0.1.0 (current):** Core 3 layers (Business, Application, Technology), corner icons, 3D Technology Node, `\ArchiLayer` / `\ArchiGroup`, 10 relationships, **Layered** & **Application Usage** viewpoints.
+- **0.2.0:** Motivation Layer (Stakeholder, Driver, Assessment, Goal, Outcome, Principle, Requirement, Constraint) & Motivation viewpoints.
+- **0.3.0:** Strategy Layer (Resource, Capability, Value Stream, Course of Action) & Strategy viewpoints.
+- **0.4.0:** Physical Layer (Equipment, Facility, Distribution Network, Material) & Physical viewpoint.
+- **0.5.0:** Implementation & Migration Layer (Work Package, Deliverable, Plateau, Gap) & Migration viewpoints.
+- **0.6.0:** Detailed Business & Application viewpoints (Organization, Process Cooperation, Application Cooperation, Information Structure).
+- **0.7.0:** Technology viewpoints & AND/OR junctions.
+- **0.8.0:** Open Group ArchiMate Model Exchange XML importer.
+- **0.9.0:** Full pdfLaTeX/LuaLaTeX test matrix & API freeze.
+- **1.0.0:** Complete ArchiMate 3.2 viewpoint coverage.
 
-Everything comes from `modeltex-archimate.dtx` (literate program). `modeltex-archimate.ins` is written by hand; `latex modeltex-archimate.ins` generates `modeltex-archimate.sty`, and `lualatex modeltex-archimate.dtx` typesets the manual.
+## Source & Build
 
-## Roadmap to 1.0
+Everything comes from one heavily commented literate source, `modeltex-archimate.dtx`:
 
-Version plan for this package (each step is a tagged release; the version number grows by 0.0.1 for fixes between steps):
+```bash
+latex modeltex-archimate.ins
+lualatex modeltex-archimate.dtx
+```
 
-- **0.1**: ArchiMate layers and element shapes
-- **0.2**: relationships and junctions
-- **0.3**: viewpoints and layered layout helper
-- **0.4**: the full framework grid
-- **0.5**: complete manual and examples
-- **0.9**: API freeze
-- **1.0**: stable release
-
-## Declaration of AI use
-
-This package was written by Claude Sonnet 5.5 (claude-sonnet-5-5) through Claude Code, 2026-12-19; human review pending.
-
-License: LPPL 1.3c.
+License: LPPL 1.3c. Author: Geraldo Xexéo (Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro).

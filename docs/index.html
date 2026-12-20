@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>modeltex-archimate — ArchiMate Diagrams for LaTeX & TikZ</title>
-  <meta name="description" content="ArchiMate enterprise architecture diagrams for LaTeX and TikZ, covering layers, elements and relationships.">
+  <title>modeltex-archimate — ArchiMate 3.2 Diagrams for LaTeX &amp; TikZ</title>
+  <meta name="description" content="ArchiMate 3.2 enterprise architecture diagrams for LaTeX and TikZ, built on modeltex-base with normative corner icons, 3D nodes, automatic layer bands, and typed relationships.">
   <meta name="author" content="Geraldo Xexéo">
   <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-archimate/">
   <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-archimate/pt/">
@@ -16,11 +16,12 @@
     <div class="wrap nav">
       <a class="nav-brand" href="./">
         <img src="favicon.svg" alt="modeltex-archimate icon">
-        <span>ModelTeX<span class="suffix">-archmate</span></span>
+        <span>ModelTeX<span class="suffix">-archimate</span></span>
       </a>
       <nav class="nav-links">
         <a href="#overview">Overview</a>
-        <a href="#languages">Languages</a>
+        <a href="#examples">Examples</a>
+        <a href="#roadmap">Roadmap</a>
         <a href="#install">Install</a>
         <a href="#modeltex-family-prefooter">Family</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
@@ -40,14 +41,16 @@
           <img class="hero-logo" src="logo.png" alt="modeltex-archimate logo">
         </div>
         <div class="badges">
-          <span class="badge wip">Work in Progress</span>
+          <span class="badge stable">v0.1.0</span>
+          <span class="badge neutral">ArchiMate 3.2</span>
           <span class="badge neutral">LaTeX / TikZ</span>
           <span class="badge neutral">LPPL 1.3c</span>
         </div>
-        <h1>ArchiMate diagrams for LaTeX, drawn with TikZ</h1>
-        <p class="lead">Model Enterprise Architecture views across Strategy, Business, Application, Technology and Motivation layers with clean LaTeX/TikZ notation.</p>
+        <h1>ArchiMate 3.2 diagrams for LaTeX, drawn with TikZ</h1>
+        <p class="lead">Model Enterprise Architecture views across Business, Application, and Technology layers with normative corner icons, 3D technology nodes, automatic background layer bands, and typed ArchiMate relationships — all built on <code>modeltex-base</code>.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-archimate" rel="noopener" target="_blank">Source on GitHub ↗</a>
+          <a class="btn btn-primary" href="manual.pdf">Manual (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-archimate" rel="noopener" target="_blank">Source on GitHub ↗</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX Catalog ↗</a>
         </div>
       </div>
@@ -55,56 +58,79 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">What it is</h2>
-        <p class="sec-sub">Part of the ModelTeX family, built on modeltex-base.</p>
+        <h2 class="sec-title">What is in v0.1.0</h2>
+        <p class="sec-sub">Built from a single commented literate source (<code>modeltex-archimate.dtx</code>) over <code>modeltex-base</code>.</p>
         <div class="cards-3">
           <article class="card">
-            <span class="pill-tag">Layers</span>
-            <h3>Multi-layer architecture</h3>
-            <p>Color-coded Business, Application, Technology, Physical and Strategy layers in one consistent visual system.</p>
+            <span class="pill-tag">3 Core Layers</span>
+            <h3>Normative shapes &amp; icons</h3>
+            <p>Business (yellow), Application (cyan), and Technology (green) elements with top-right ArchiMate 3.2 icons, capsule services, passive bars, and 3D isometric technology nodes.</p>
           </article>
           <article class="card">
-            <span class="pill-tag">Elements</span>
-            <h3>Active, behavior & passive</h3>
-            <p>Distinct corner styles and glyphs for active structures, behaviors and passive artifacts.</p>
+            <span class="pill-tag">Containers</span>
+            <h3>Automatic layers &amp; groups</h3>
+            <p><code>\ArchiLayer</code> and <code>\ArchiGroup</code> wrap node lists automatically on TikZ's background layer via <code>fit</code> — no manual bounding boxes.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Relationships</span>
-            <h3>Structural & dynamic links</h3>
-            <p>Composition, aggregation, serving, realization, triggering and flow arrows built on <code>modeltex-base</code>.</p>
+            <h3>10 typed ArchiMate links</h3>
+            <p><code>\ArchiServing</code>, <code>\ArchiRealize</code>, <code>\ArchiAssign</code>, <code>\ArchiTrigger</code>, <code>\ArchiFlow</code>, <code>\ArchiAccess</code>, <code>\ArchiCompose</code>, <code>\ArchiAggregate</code>, <code>\ArchiSpecialize</code>, and <code>\ArchiAssoc</code>.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="languages">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Two-language architecture</h2>
-        <p class="sec-sub">Write concise architectural views in the easy language while retaining full TikZ extensibility for custom viewpoints.</p>
+        <h2 class="sec-title">Rendered examples</h2>
+        <p class="sec-sub">Compiled directly from <code>examples/ex-layered.tex</code> and <code>examples/ex-app-usage.tex</code> with LuaLaTeX (verified on both pdfLaTeX and LuaLaTeX).</p>
         <div class="cards-2">
           <article class="card">
-            <span class="pill-tag">Layer 1</span>
-            <h3>Easy language</h3>
-            <p>Short, declarative commands designed for natural reading in papers, books and slides, with clean layout and sensible defaults.</p>
+            <span class="pill-tag">Layered Viewpoint</span>
+            <h3>ArchiSurance Claims Handling (3 layers)</h3>
+            <figure style="margin:12px 0 0;"><img src="ex-layered.png" alt="ArchiMate 3.2 Layered Viewpoint example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
           </article>
           <article class="card">
-            <span class="pill-tag">Layer 2</span>
-            <h3>TikZ language</h3>
-            <p>Modular TikZ styles, shapes and macros on which the easy language is built — letting you mix raw TikZ freely whenever a diagram needs fine control.</p>
+            <span class="pill-tag">Application Usage Viewpoint</span>
+            <h3>Order Processing &amp; Data Realization</h3>
+            <figure style="margin:12px 0 0;"><img src="ex-app-usage.png" alt="ArchiMate 3.2 Application Usage Viewpoint example" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="alt" id="install">
+    <section class="alt" id="roadmap">
       <div class="wrap">
-        <h2 class="sec-title">Install & source</h2>
+        <h2 class="sec-title">Sequential Roadmap (v0.1.0 → v1.0.0)</h2>
+        <p class="sec-sub">Incremental coverage of all Open Group ArchiMate 3.2 viewpoints, documented in full in the package manual.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">v0.1 – v0.3</span>
+            <h3>Core, Motivation &amp; Strategy</h3>
+            <p><strong>v0.1.0 (live):</strong> Core 3 layers &amp; Layered Viewpoint. <strong>v0.2:</strong> Motivation layer (Stakeholder, Driver, Goal, Requirement). <strong>v0.3:</strong> Strategy layer (Capability, Value Stream).</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">v0.4 – v0.7</span>
+            <h3>Physical, Migration &amp; Views</h3>
+            <p><strong>v0.4:</strong> Physical layer. <strong>v0.5:</strong> Implementation &amp; Migration (Work Package, Plateau, Gap). <strong>v0.6–0.7:</strong> Cooperation, Technology Usage, and AND/OR junctions.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">v0.8 – v1.0</span>
+            <h3>Exchange &amp; Stable Release</h3>
+            <p><strong>v0.8:</strong> Open Group Model Exchange XML importer. <strong>v0.9:</strong> Full pdfLaTeX/LuaLaTeX test matrix &amp; API freeze. <strong>v1.0:</strong> Complete ArchiMate 3.2 release.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2 class="sec-title">Install &amp; source</h2>
         <p class="sec-sub">Everything comes from one literate source, <code>modeltex-archimate.dtx</code>. Run <code>latex modeltex-archimate.ins</code> to generate <code>modeltex-archimate.sty</code>, and <code>lualatex modeltex-archimate.dtx</code> to typeset the manual. Requires <code>modeltex-base</code>. License: LPPL 1.3c.</p>
         <pre><code>latex modeltex-archimate.ins
 lualatex modeltex-archimate.dtx</code></pre>
       </div>
     </section>
-
   </main>
 
   <script src="https://xexeo.github.io/assets/header.js" defer></script>
