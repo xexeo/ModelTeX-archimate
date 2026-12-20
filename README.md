@@ -4,15 +4,15 @@
 
 Open Group ArchiMate 3.2 enterprise architecture diagrams for LaTeX and TikZ, built on [modeltex-base](https://github.com/xexeo/ModelTeX-base).
 
-Status: **v0.1.0** — Core Business, Application, and Technology layers with normative corner icons, 3D technology nodes, automatic background layer/group containers (`\ArchiLayer`, `\ArchiGroup`), 10 typed ArchiMate relationships, and the **Layered Viewpoint** & **Application Usage Viewpoint**.
+Status: **v0.3.0** — Core Business, Application, and Technology layers + **Motivation Layer** (chamfered corners, `\ArchiInfluence`) + **Strategy Layer** (`\Resource`, `\Capability`, `\ValueStream`, `\CourseOfAction`), normative corner icons, 3D technology nodes, automatic background layer/group containers (`\ArchiLayer`, `\ArchiGroup`), 11 typed ArchiMate relationships, and 4 verified viewpoints (**Layered**, **Application Usage**, **Goal & Requirements Realization**, and **Capability & Value Stream**).
 
 Web site: https://xexeo.github.io/ModelTeX-archimate/
 
 ## Sequential Roadmap to v1.0.0
 
-- **0.1.0 (current):** Core 3 layers (Business, Application, Technology), corner icons, 3D Technology Node, `\ArchiLayer` / `\ArchiGroup`, 10 relationships, **Layered** & **Application Usage** viewpoints.
-- **0.2.0:** Motivation Layer (Stakeholder, Driver, Assessment, Goal, Outcome, Principle, Requirement, Constraint) & Motivation viewpoints.
-- **0.3.0:** Strategy Layer (Resource, Capability, Value Stream, Course of Action) & Strategy viewpoints.
+- **0.1.0 (done):** Core 3 layers (Business, Application, Technology), corner icons, 3D Technology Node, `\ArchiLayer` / `\ArchiGroup`, 10 relationships, **Layered** & **Application Usage** viewpoints.
+- **0.2.0 (done):** Motivation Layer (Stakeholder, Driver, Assessment, Goal, Outcome, Principle, Requirement, Constraint, Value), `\ArchiInfluence`, & **Goal/Requirements Realization** viewpoint.
+- **0.3.0 (current):** Strategy Layer (Resource, Capability, Value Stream, Course of Action) & **Capability & Value Stream** viewpoint.
 - **0.4.0:** Physical Layer (Equipment, Facility, Distribution Network, Material) & Physical viewpoint.
 - **0.5.0:** Implementation & Migration Layer (Work Package, Deliverable, Plateau, Gap) & Migration viewpoints.
 - **0.6.0:** Detailed Business & Application viewpoints (Organization, Process Cooperation, Application Cooperation, Information Structure).

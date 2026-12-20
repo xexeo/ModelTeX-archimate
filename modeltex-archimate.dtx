@@ -26,7 +26,7 @@
 % \fi
 %
 % \GetFileInfo{modeltex-archimate.sty}
-% \title{The \textsf{modeltex-archimate} package\\\large version 0.1.0 --- ArchiMate 3.2 Layered Viewpoint \& Core}
+% \title{The \textsf{modeltex-archimate} package\\\large version 0.3.0 --- Core, Motivation \& Strategy Layers}
 % \author{Geraldo Xexéo\\ Programa de Engenharia de Sistemas e Computação, COPPE\\ Universidade Federal do Rio de Janeiro}
 % \date{19 December 2026}
 % \maketitle
@@ -69,9 +69,9 @@
 %   \toprule
 %   \textbf{Version} & \textbf{Milestone} & \textbf{Viewpoints \& Capabilities} \\
 %   \midrule
-%   \textbf{0.1.0} & \textbf{Core \& Layered} (current) & Business, Application, and Technology core elements with corner icons; 3D Technology Node; \cs{ArchiLayer}/\cs{ArchiGroup} via \texttt{fit}; 10 normative relationships; \textbf{Layered} and \textbf{Application Usage} viewpoints. \\
-%   \textbf{0.2.0} & Motivation Layer & Chamfered motivation elements (\emph{Stakeholder}, \emph{Driver}, \emph{Assessment}, \emph{Goal}, \emph{Outcome}, \emph{Principle}, \emph{Requirement}, \emph{Constraint}) and \emph{Goal/Requirements Realization} viewpoints. \\
-%   \textbf{0.3.0} & Strategy Layer & \emph{Resource}, \emph{Capability}, \emph{Value Stream}, \emph{Course of Action}; \emph{Capability Map} and \emph{Value Stream} viewpoints. \\
+%   \textbf{0.1.0} & Core \& Layered (done) & Business, Application, and Technology core elements with corner icons; 3D Technology Node; \cs{ArchiLayer}/\cs{ArchiGroup} via \texttt{fit}; 10 normative relationships; \textbf{Layered} and \textbf{Application Usage} viewpoints. \\
+%   \textbf{0.2.0} & Motivation Layer (done) & Chamfered motivation elements (\emph{Stakeholder}, \emph{Driver}, \emph{Assessment}, \emph{Goal}, \emph{Outcome}, \emph{Principle}, \emph{Requirement}, \emph{Constraint}, \emph{Value}), \cs{ArchiInfluence}, and \textbf{Goal Realization} viewpoint. \\
+%   \textbf{0.3.0} & \textbf{Strategy Layer} (current) & \emph{Resource}, \emph{Capability}, \emph{Value Stream}, \emph{Course of Action}; \textbf{Capability \& Value Stream} viewpoint. \\
 %   \textbf{0.4.0} & Physical Layer & \emph{Equipment}, \emph{Facility}, \emph{Distribution Network}, \emph{Material}; \emph{Physical Viewpoint}. \\
 %   \textbf{0.5.0} & Implementation \& Migration & \emph{Work Package}, \emph{Deliverable}, \emph{Plateau}, \emph{Gap}; \emph{Project}, \emph{Migration}, and \emph{Implementation} viewpoints. \\
 %   \textbf{0.6.0} & Business \& Application Views & \emph{Organization}, \emph{Business Process Cooperation}, \emph{Application Cooperation}, \emph{Information Structure}, and \emph{Service Realization} viewpoints. \\
@@ -83,7 +83,7 @@
 % \end{tabular}
 % \end{center}
 %
-% \section{User Reference (v0.1.0)}
+% \section{User Reference (v0.3.0)}
 %
 % \subsection{Environment}
 % \DescribeEnv{archimate}\texttt{\textbackslash begin\{archimate\}[tikz options] \dots \textbackslash end\{archimate\}}
@@ -100,6 +100,11 @@
 %     \cs{ApplicationInterface}, \cs{DataObject}.
 %   \item \textbf{Technology Layer (green):} \cs{TechnologyNode} (alias \cs{ArchiNode}),
 %     \cs{Device}, \cs{SystemSoftware}, \cs{TechnologyService}, \cs{Artifact}.
+%   \item \textbf{Motivation Layer (lavender, chamfered corners):} \cs{Stakeholder}, \cs{Driver},
+%     \cs{Assessment}, \cs{Goal}, \cs{Outcome}, \cs{Principle}, \cs{Requirement}, \cs{Constraint},
+%     \cs{Value}.
+%   \item \textbf{Strategy Layer (coral/peach):} \cs{Resource}, \cs{Capability},
+%     \cs{ValueStream}, \cs{CourseOfAction}.
 % \end{itemize}
 %
 % \subsection{Containers: Layers and Groupings}
@@ -117,7 +122,7 @@
 % \cs{ArchiAssign} (filled circle to solid arrow), \cs{ArchiTrigger} (solid filled arrow),
 % \cs{ArchiFlow} (dashed filled arrow), \cs{ArchiAccess} (dotted open arrow),
 % \cs{ArchiCompose} (filled diamond), \cs{ArchiAggregate} (hollow diamond),
-% \cs{ArchiSpecialize} (solid hollow triangle), and \cs{ArchiAssoc} (plain solid line).
+% \cs{ArchiSpecialize} (solid hollow triangle), \cs{ArchiInfluence} (dashed open V, optional \texttt{+/-}), and \cs{ArchiAssoc} (plain solid line).
 %
 % \section{Rendered Example: Layered Viewpoint}
 % The diagram below is typeset directly inside this manual using \cs{diagramfit}:
@@ -169,9 +174,9 @@
 % wrap child nodes automatically without manual box coordinates.
 %    \begin{modeltexmanualcode}
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-archimate}[2026/12/19 v0.1.0 ArchiMate 3.2 diagrams with TikZ]
+\ProvidesPackage{modeltex-archimate}[2026/12/20 v0.3.0 ArchiMate 3.2 diagrams with TikZ]
 \RequirePackage{modeltex-base}
-\usetikzlibrary{fit,backgrounds}
+\usetikzlibrary{fit,backgrounds,shapes.misc,shapes.geometric}
 \modeltexDefaultRoute{straight}
 %    \end{modeltexmanualcode}
 %
@@ -188,6 +193,12 @@
 \definecolor{archiTechFill}{HTML}{D2EDC3}
 \definecolor{archiTechDraw}{HTML}{3F7A33}
 \definecolor{archiTechBand}{HTML}{F2FAF0}
+\definecolor{archiMotFill}{HTML}{EDE4FF}
+\definecolor{archiMotDraw}{HTML}{6D4C9E}
+\definecolor{archiMotBand}{HTML}{F7F3FF}
+\definecolor{archiStratFill}{HTML}{FDE4CA}
+\definecolor{archiStratDraw}{HTML}{B45309}
+\definecolor{archiStratBand}{HTML}{FFF7ED}
 \definecolor{archiGroupFill}{HTML}{F8FAFC}
 \definecolor{archiGroupDraw}{HTML}{64748B}
 %    \end{modeltexmanualcode}
@@ -276,11 +287,108 @@
   },
   archi icon artifact/.style={
     path picture={
-      \draw[line width=0.55pt,archiTechDraw]
+      \draw[sharp corners,line width=0.55pt,archiTechDraw]
         ([xshift=-5.4mm,yshift=-1.7mm]path picture bounding box.north east) -- ++(2.2mm,0) -- ++(1.1mm,-1.1mm)
         -- ++(0,-2.8mm) -- ++(-3.3mm,0) -- cycle;
-      \draw[line width=0.55pt,archiTechDraw]
+      \draw[sharp corners,line width=0.55pt,archiTechDraw]
         ([xshift=-3.2mm,yshift=-1.7mm]path picture bounding box.north east) -- ++(0,-1.1mm) -- ++(1.1mm,0);
+    }
+  },
+  % --- Motivation Layer corner icons ---
+  archi icon driver/.style={
+    path picture={
+      \draw[line width=0.55pt,archiMotDraw]
+        ([xshift=-4.0mm,yshift=-3.6mm]path picture bounding box.north east) circle (1.3mm);
+      \foreach \a in {0,45,90,135} {
+        \draw[line width=0.5pt,archiMotDraw]
+          ([xshift=-4.0mm,yshift=-3.6mm]path picture bounding box.north east) ++(\a:1.3mm) -- ++(\a:0.9mm)
+          ([xshift=-4.0mm,yshift=-3.6mm]path picture bounding box.north east) ++(\a+180:1.3mm) -- ++(\a+180:0.9mm);
+      }
+    }
+  },
+  archi icon assessment/.style={
+    path picture={
+      \draw[line width=0.55pt,archiMotDraw]
+        ([xshift=-3.7mm,yshift=-3.2mm]path picture bounding box.north east) circle (1.2mm)
+        ([xshift=-4.5mm,yshift=-4.0mm]path picture bounding box.north east) -- ++(-1.4mm,-1.4mm);
+    }
+  },
+  archi icon goal/.style={
+    path picture={
+      \draw[line width=0.55pt,archiMotDraw]
+        ([xshift=-4.1mm,yshift=-3.6mm]path picture bounding box.north east) circle (1.8mm)
+        ([xshift=-4.1mm,yshift=-3.6mm]path picture bounding box.north east) circle (1.0mm);
+      \fill[archiMotDraw] ([xshift=-4.1mm,yshift=-3.6mm]path picture bounding box.north east) circle (0.35mm);
+    }
+  },
+  archi icon outcome/.style={
+    path picture={
+      \draw[line width=0.55pt,archiMotDraw]
+        ([xshift=-4.3mm,yshift=-3.8mm]path picture bounding box.north east) circle (1.6mm)
+        ([xshift=-4.3mm,yshift=-3.8mm]path picture bounding box.north east) circle (0.8mm);
+      \draw[line width=0.55pt,archiMotDraw,-{Stealth[length=1.4mm]}]
+        ([xshift=-2.1mm,yshift=-1.8mm]path picture bounding box.north east) --
+        ([xshift=-4.2mm,yshift=-3.7mm]path picture bounding box.north east);
+    }
+  },
+  archi icon principle/.style={
+    path picture={
+      \draw[line width=0.55pt,archiMotDraw,rounded corners=0.8pt]
+        ([xshift=-5.4mm,yshift=-1.9mm]path picture bounding box.north east) rectangle ++(3.0mm,-3.6mm);
+      \draw[line width=0.7pt,archiMotDraw]
+        ([xshift=-3.9mm,yshift=-2.5mm]path picture bounding box.north east) -- ++(0,-1.5mm);
+      \fill[archiMotDraw] ([xshift=-3.9mm,yshift=-4.7mm]path picture bounding box.north east) circle (0.35mm);
+    }
+  },
+  archi icon requirement/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiMotDraw]
+        ([xshift=-5.8mm,yshift=-2.2mm]path picture bounding box.north east) -- ++(3.4mm,0)
+        -- ++(-0.8mm,-2.6mm) -- ++(-3.4mm,0) -- cycle;
+    }
+  },
+  archi icon constraint/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiMotDraw]
+        ([xshift=-5.8mm,yshift=-2.2mm]path picture bounding box.north east) -- ++(3.4mm,0)
+        -- ++(-0.8mm,-2.6mm) -- ++(-3.4mm,0) -- cycle;
+      \draw[line width=0.55pt,archiMotDraw]
+        ([xshift=-6.2mm,yshift=-4.8mm]path picture bounding box.north east) -- ++(3.8mm,2.6mm);
+    }
+  },
+  % --- Strategy Layer corner icons ---
+  archi icon resource/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiStratDraw]
+        ([xshift=-6.0mm,yshift=-2.1mm]path picture bounding box.north east) rectangle ++(3.8mm,-2.8mm);
+      \draw[line width=0.6pt,archiStratDraw]
+        ([xshift=-5.1mm,yshift=-4.3mm]path picture bounding box.north east) -- ++(0,1.1mm)
+        ([xshift=-4.1mm,yshift=-4.3mm]path picture bounding box.north east) -- ++(0,1.6mm)
+        ([xshift=-3.1mm,yshift=-4.3mm]path picture bounding box.north east) -- ++(0,2.0mm);
+    }
+  },
+  archi icon capability/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiStratDraw]
+        ([xshift=-6.0mm,yshift=-4.9mm]path picture bounding box.north east) rectangle ++(1.3mm,1.2mm)
+        ([xshift=-4.7mm,yshift=-4.9mm]path picture bounding box.north east) rectangle ++(1.3mm,2.1mm)
+        ([xshift=-3.4mm,yshift=-4.9mm]path picture bounding box.north east) rectangle ++(1.3mm,3.0mm);
+    }
+  },
+  archi icon valuestream/.style={
+    path picture={
+      \draw[sharp corners,line width=0.55pt,archiStratDraw]
+        ([xshift=-6.4mm,yshift=-2.3mm]path picture bounding box.north east) -- ++(2.8mm,0) -- ++(1.2mm,-1.3mm)
+        -- ++(-1.2mm,-1.3mm) -- ++(-2.8mm,0) -- ++(1.0mm,1.3mm) -- cycle;
+    }
+  },
+  archi icon course/.style={
+    path picture={
+      \draw[line width=0.55pt,archiStratDraw]
+        ([xshift=-4.1mm,yshift=-3.7mm]path picture bounding box.north east) circle (1.6mm);
+      \draw[line width=0.55pt,archiStratDraw,-{Stealth[length=1.4mm]}]
+        ([xshift=-2.1mm,yshift=-1.9mm]path picture bounding box.north east) --
+        ([xshift=-4.0mm,yshift=-3.6mm]path picture bounding box.north east);
     }
   },
   archi passive bar/.style={
@@ -331,7 +439,24 @@
   archi device/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi 3d box},
   archi system software/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon software},
   archi technology service/.style={archi base,draw=archiTechDraw,fill=archiTechFill,rounded corners=13pt,archi icon service=archiTechDraw},
-  archi artifact/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon artifact}
+  archi artifact/.style={archi base,draw=archiTechDraw,fill=archiTechFill,archi icon artifact},
+  % Motivation Layer (chamfered rectangle per ArchiMate 3.2 specification)
+  archi mot base/.style={archi base,chamfered rectangle,chamfered rectangle xsep=5pt,chamfered rectangle ysep=5pt,
+    draw=archiMotDraw,fill=archiMotFill},
+  archi stakeholder/.style={archi mot base,archi icon role},
+  archi driver/.style={archi mot base,archi icon driver},
+  archi assessment/.style={archi mot base,archi icon assessment},
+  archi goal/.style={archi mot base,archi icon goal},
+  archi outcome/.style={archi mot base,archi icon outcome},
+  archi principle/.style={archi mot base,archi icon principle},
+  archi requirement/.style={archi mot base,archi icon requirement},
+  archi constraint/.style={archi mot base,archi icon constraint},
+  archi value/.style={archi base,ellipse,draw=archiMotDraw,fill=archiMotFill,minimum height=1.15cm},
+  % Strategy Layer
+  archi resource/.style={archi base,draw=archiStratDraw,fill=archiStratFill,archi icon resource},
+  archi capability/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon capability},
+  archi value stream/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon valuestream},
+  archi course of action/.style={archi base,draw=archiStratDraw,fill=archiStratFill,rounded corners=6pt,archi icon course}
 }
 %    \end{modeltexmanualcode}
 %
@@ -349,6 +474,7 @@
   archi compose/.style={arrows={{Diamond[length=2.8mm,width=1.9mm,fill=black]}-}},
   archi aggregate/.style={arrows={{Diamond[open,length=2.8mm,width=1.9mm,fill=white]}-}},
   archi specialize/.style={arrows={-{Triangle[open,length=2.5mm,width=2.3mm,fill=white]}}},
+  archi influence/.style={dashed,arrows={-{Straight Barb[length=2.4mm,width=2.2mm]}}},
   archi assoc/.style={arrows={-}}
 }
 %    \end{modeltexmanualcode}
@@ -380,6 +506,23 @@
 \newcommand\SystemSoftware[3][]{\modeltexMake{archi system software}{#1}{#2}{#3}}
 \newcommand\TechnologyService[3][]{\modeltexMake{archi technology service}{#1}{#2}{#3}}
 \newcommand\Artifact[3][]{\modeltexMake{archi artifact}{#1}{#2}{#3}}
+
+% Motivation Layer elements
+\newcommand\Stakeholder[3][]{\modeltexMake{archi stakeholder}{#1}{#2}{#3}}
+\newcommand\Driver[3][]{\modeltexMake{archi driver}{#1}{#2}{#3}}
+\newcommand\Assessment[3][]{\modeltexMake{archi assessment}{#1}{#2}{#3}}
+\newcommand\Goal[3][]{\modeltexMake{archi goal}{#1}{#2}{#3}}
+\newcommand\Outcome[3][]{\modeltexMake{archi outcome}{#1}{#2}{#3}}
+\newcommand\Principle[3][]{\modeltexMake{archi principle}{#1}{#2}{#3}}
+\newcommand\Requirement[3][]{\modeltexMake{archi requirement}{#1}{#2}{#3}}
+\newcommand\Constraint[3][]{\modeltexMake{archi constraint}{#1}{#2}{#3}}
+\newcommand\ArchiValue[3][]{\modeltexMake{archi value}{#1}{#2}{#3}}
+
+% Strategy Layer elements
+\newcommand\Resource[3][]{\modeltexMake{archi resource}{#1}{#2}{#3}}
+\newcommand\Capability[3][]{\modeltexMake{archi capability}{#1}{#2}{#3}}
+\newcommand\ValueStream[3][]{\modeltexMake{archi value stream}{#1}{#2}{#3}}
+\newcommand\CourseOfAction[3][]{\modeltexMake{archi course of action}{#1}{#2}{#3}}
 %    \end{modeltexmanualcode}
 %
 % \subsection{Background Containers: \cs{ArchiLayer} and \cs{ArchiGroup}}
@@ -407,9 +550,13 @@
       \def\archi@cfill{archiAppBand}\def\archi@cdraw{archiAppDraw}%
     \else\def\archi@tmp{technology}\ifx\archi@lay@kind\archi@tmp
       \def\archi@cfill{archiTechBand}\def\archi@cdraw{archiTechDraw}%
+    \else\def\archi@tmp{motivation}\ifx\archi@lay@kind\archi@tmp
+      \def\archi@cfill{archiMotBand}\def\archi@cdraw{archiMotDraw}%
+    \else\def\archi@tmp{strategy}\ifx\archi@lay@kind\archi@tmp
+      \def\archi@cfill{archiStratBand}\def\archi@cdraw{archiStratDraw}%
     \else
       \def\archi@cfill{archiGroupFill}\def\archi@cdraw{archiGroupDraw}%
-    \fi\fi\fi
+    \fi\fi\fi\fi\fi
   \else
     \let\archi@cfill\archi@lay@fill
     \ifx\archi@lay@draw\@empty\def\archi@cdraw{archiGroupDraw}\else\let\archi@cdraw\archi@lay@draw\fi
@@ -481,6 +628,7 @@
 \newcommand\ArchiCompose[4][]{\archi@dolink{archi compose}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiAggregate[4][]{\archi@dolink{archi aggregate}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiSpecialize[4][]{\archi@dolink{archi specialize}{#1}{#2}{#3}{#4}}
+\newcommand\ArchiInfluence[4][]{\archi@dolink{archi influence}{#1}{#2}{#3}{#4}}
 \newcommand\ArchiAssoc[4][]{\archi@dolink{archi assoc}{#1}{#2}{#3}{#4}}
 %    \end{modeltexmanualcode}
 % \iffalse

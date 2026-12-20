@@ -41,13 +41,13 @@
           <img class="hero-logo" src="../logo.png" alt="modeltex-archimate logo">
         </div>
         <div class="badges">
-          <span class="badge stable">v0.1.0</span>
+          <span class="badge stable">v0.3.0</span>
           <span class="badge neutral">ArchiMate 3.2</span>
           <span class="badge neutral">LaTeX / TikZ</span>
           <span class="badge neutral">LPPL 1.3c</span>
         </div>
         <h1>Diagramas ArchiMate 3.2 para LaTeX, desenhados com TikZ</h1>
-        <p class="lead">Modele visões de Arquitetura Empresarial nas camadas de Negócio, Aplicação e Tecnologia com ícones normativos de canto, nós 3D, faixas automáticas de camada e relações tipadas — tudo sobre o <code>modeltex-base</code>.</p>
+        <p class="lead">Modele visões de Arquitetura Empresarial nas camadas de Motivação, Estratégia, Negócio, Aplicação e Tecnologia com ícones normativos de canto, caixas chanfradas, nós 3D, faixas automáticas e relações tipadas — tudo sobre o <code>modeltex-base</code>.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="../manual.pdf">Manual (PDF)</a>
           <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-archimate" rel="noopener" target="_blank">Código no GitHub ↗</a>
@@ -58,13 +58,13 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">O que está na v0.1.0</h2>
+        <h2 class="sec-title">O que está na v0.3.0</h2>
         <p class="sec-sub">Gerado de um único fonte literato amplamente comentado (<code>modeltex-archimate.dtx</code>) sobre o <code>modeltex-base</code>.</p>
         <div class="cards-3">
           <article class="card">
-            <span class="pill-tag">3 Camadas Nucleares</span>
-            <h3>Formas e ícones normativos</h3>
-            <p>Elementos de Negócio (amarelo), Aplicação (ciano) e Tecnologia (verde) com ícones ArchiMate 3.2 no canto superior direito, serviços em cápsula, barras passivas e nós 3D.</p>
+            <span class="pill-tag">5 Camadas</span>
+            <h3>Núcleo, Motivação e Estratégia</h3>
+            <p>Negócio (amarelo), Aplicação (ciano), Tecnologia (verde, nós 3D), Motivação (lavanda, cantos chanfrados) e Estratégia (coral) com ícones normativos ArchiMate 3.2.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Contêineres</span>
@@ -73,8 +73,8 @@
           </article>
           <article class="card">
             <span class="pill-tag">Relações</span>
-            <h3>10 setas ArchiMate tipadas</h3>
-            <p><code>\ArchiServing</code>, <code>\ArchiRealize</code>, <code>\ArchiAssign</code>, <code>\ArchiTrigger</code>, <code>\ArchiFlow</code>, <code>\ArchiAccess</code>, <code>\ArchiCompose</code>, <code>\ArchiAggregate</code>, <code>\ArchiSpecialize</code> e <code>\ArchiAssoc</code>.</p>
+            <h3>11 setas ArchiMate tipadas</h3>
+            <p><code>\ArchiServing</code>, <code>\ArchiRealize</code>, <code>\ArchiAssign</code>, <code>\ArchiTrigger</code>, <code>\ArchiFlow</code>, <code>\ArchiAccess</code>, <code>\ArchiCompose</code>, <code>\ArchiAggregate</code>, <code>\ArchiSpecialize</code>, <code>\ArchiInfluence</code> e <code>\ArchiAssoc</code>.</p>
           </article>
         </div>
       </div>
@@ -83,7 +83,7 @@
     <section id="examples">
       <div class="wrap">
         <h2 class="sec-title">Exemplos renderizados</h2>
-        <p class="sec-sub">Compilados diretamente de <code>examples/ex-layered.tex</code> e <code>examples/ex-app-usage.tex</code> com LuaLaTeX (verificados em pdfLaTeX e LuaLaTeX).</p>
+        <p class="sec-sub">Compilados diretamente de <code>examples/</code> com LuaLaTeX (verificados em pdfLaTeX e LuaLaTeX).</p>
         <div class="cards-2">
           <article class="card">
             <span class="pill-tag">Visão em Camadas</span>
@@ -96,6 +96,18 @@
             <figure style="margin:12px 0 0;"><img src="../ex-app-usage.png" alt="Exemplo de Visão de Uso de Aplicação ArchiMate 3.2" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
           </article>
         </div>
+        <div class="cards-2" style="margin-top:24px;">
+          <article class="card">
+            <span class="pill-tag">Motivação · Realização de Metas</span>
+            <h3>Partes Interessadas, Drivers, Metas e Requisitos</h3>
+            <figure style="margin:12px 0 0;"><img src="../ex-motivation.png" alt="Exemplo de Visão de Motivação e Realização de Metas ArchiMate 3.2" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Estratégia · Capacidades e Fluxo de Valor</span>
+            <h3>Recursos, Capacidades, Value Streams e Metas</h3>
+            <figure style="margin:12px 0 0;"><img src="../ex-strategy.png" alt="Exemplo de Visão de Estratégia, Capacidades e Fluxo de Valor ArchiMate 3.2" style="width:100%;height:auto;border-radius:6px;background:#fff;padding:6px;border:1px solid #e2e8f0;"></figure>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -105,9 +117,9 @@
         <p class="sec-sub">Cobertura incremental de todos os pontos de vista da norma Open Group ArchiMate 3.2, detalhada no manual do pacote.</p>
         <div class="cards-3">
           <article class="card">
-            <span class="pill-tag">v0.1 – v0.3</span>
+            <span class="pill-tag">v0.1 – v0.3 · Concluído</span>
             <h3>Núcleo, Motivação e Estratégia</h3>
-            <p><strong>v0.1.0 (atual):</strong> 3 camadas nucleares e Visão em Camadas. <strong>v0.2:</strong> Camada de Motivação (Stakeholder, Driver, Goal, Requirement). <strong>v0.3:</strong> Estratégia (Capability, Value Stream).</p>
+            <p><strong>v0.1–v0.3 (atual):</strong> 3 camadas nucleares, Camada de Motivação (cantos chanfrados, Influência) e Camada de Estratégia (Recursos, Capacidades, Value Streams e Cursos de Ação).</p>
           </article>
           <article class="card">
             <span class="pill-tag">v0.4 – v0.7</span>
