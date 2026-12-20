@@ -468,8 +468,19 @@
   archi assoc directed/.style={arrows={-{Straight Barb[left,length=2.5mm,width=2.4mm]}}}
 }
 \ModelTeXDeclareDiagramKind{archimate/layered}{}
+\newcommand\archi@monocolors{%
+  \colorlet{archiBusinessFill}{white}\colorlet{archiBusinessDraw}{black}\colorlet{archiBusinessBand}{white}%
+  \colorlet{archiAppFill}{white}\colorlet{archiAppDraw}{black}\colorlet{archiAppBand}{white}%
+  \colorlet{archiTechFill}{white}\colorlet{archiTechDraw}{black}\colorlet{archiTechBand}{white}%
+  \colorlet{archiMotFill}{white}\colorlet{archiMotDraw}{black}\colorlet{archiMotBand}{white}%
+  \colorlet{archiStratFill}{white}\colorlet{archiStratDraw}{black}\colorlet{archiStratBand}{white}%
+  \colorlet{archiImplFill}{white}\colorlet{archiImplDraw}{black}\colorlet{archiImplBand}{white}%
+  \colorlet{archiPlatFill}{white}\colorlet{archiPlatDraw}{black}%
+  \colorlet{archiLocFill}{white}\colorlet{archiLocDraw}{black}%
+  \colorlet{archiGroupFill}{white}\colorlet{archiGroupDraw}{black}}
+\pgfqkeys{/archi/env}{monochrome/.code={\archi@monocolors},.unknown/.code={}}
 \NewDocumentEnvironment{archimate}{O{}}
-  {\begin{modeltexdiagram}[kind=archimate/layered,#1]}
+  {\pgfqkeys{/archi/env}{#1}\begin{modeltexdiagram}[kind=archimate/layered,#1]}
   {\end{modeltexdiagram}}
 
 \ModelTeXDefineShapeCommand\BusinessActor{archimate/business-actor}{archi business actor}
